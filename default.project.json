@@ -10,7 +10,9 @@
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
-      "StarterPlayerScripts": { "$path": "src/client" }
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      }
     }
   }
 }

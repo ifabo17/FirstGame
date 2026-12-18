@@ -1,7 +1,7 @@
 # Brainrot Factory: Tasks
 
 **Studio lock:** nobody (no Studio session yet).
-**Current milestone:** 0, Planning. Waiting on CEO approval.
+**Current milestone:** 1, Functional prototype (M0 approved 2026-12-18).
 
 ## Milestone 0
 
@@ -12,9 +12,17 @@
 | Verify Roblox publishing authorization | PM | ForgeGUI has one active OAuth connection; CEO to confirm (D-06) |
 | Create docs + agents | PM | Done |
 | Spec review + decisions list | PM | Done: `DECISIONS.md` |
-| CEO approval of design + art direction | CEO | Waiting |
+| CEO approval of design + art direction | CEO | Approved 2026-12-18 |
 | Concept reference sheet (6 images) | art-director | Blocked on D-04 budget |
 
-## Milestone 1 (not started; requires approval)
+## Milestone 1
 
-See `ROADMAP.md`. Tasks will be broken out here when M0 is approved.
+| Task | Owner | Status |
+|---|---|---|
+| Rojo project, config modules, remotes skeleton | luau-developer | In progress |
+| Server services: data, inventory, production, conveyor, QC, orders | luau-developer | In progress |
+| Minimal functional HUD (coins, objective, prompts) | luau-developer | In progress |
+| Code review of M1 scripts | PM | Not started |
+| Set up Roblox Studio MCP + Rojo on CEO PC | CEO | Waiting |
+| Placeholder factory geometry in Studio | luau-developer (Studio lock) | Blocked on Studio MCP |
+| QA pass with playtest evidence | qa-tester | Blocked on Studio MCP |

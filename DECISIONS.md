@@ -6,13 +6,13 @@ Every CEO decision is recorded here with a date. Approved items change only with
 
 | ID | Question | PM recommendation | Status |
 |---|---|---|---|
-| D-01 | Approve the game design (`GAME_DESIGN.md`) and art direction (`ART_GUIDE.md`)? | Approve, with changes as you see fit | **Open** |
-| D-02 | How are 3D creatures and machines made? | Build from Roblox Studio parts with the modular kit (cheap, consistent, easy to tween). Test **one** ForgeGUI 3D creature in M2 as a quality comparison before committing. | **Open** |
-| D-03 | Code workflow | Repo + Rojo as code source of truth; Studio MCP on your PC for building, playtests, and screenshots via a Claude Code session there | **Open** |
-| D-04 | ForgeGUI credit budget | Approve the 6 concept images (one batch, max one revision round ≈ 12 generations) before M2. Set a ceiling for M2 UI/icon work later. | **Open** |
-| D-05 | Roblox Studio MCP setup on your PC | You enable it once (guide in PR); PM verifies tools in the first M1 session | **Open** |
-| D-06 | Confirm the Roblox account connected to ForgeGUI publishing is yours | Confirm | **Open** |
-| D-07 | Project Manager model | You asked for Sonnet; this planning session ran on Opus. Switch the PM session to Sonnet from M1 on. | **Open** |
+| D-01 | Approve the game design (`GAME_DESIGN.md`) and art direction (`ART_GUIDE.md`)? | Approve, with changes as you see fit | **Approved 2026-12-18** (as recommended) |
+| D-02 | How are 3D creatures and machines made? | Build from Roblox Studio parts with the modular kit (cheap, consistent, easy to tween). Test **one** ForgeGUI 3D creature in M2 as a quality comparison before committing. | **Approved 2026-12-18** (as recommended) |
+| D-03 | Code workflow | Repo + Rojo as code source of truth; Studio MCP on your PC for building, playtests, and screenshots via a Claude Code session there | **Approved 2026-12-18** (as recommended) |
+| D-04 | ForgeGUI credit budget | Approve the 6 concept images (one batch, max one revision round ≈ 12 generations) before M2. Set a ceiling for M2 UI/icon work later. | **Approved 2026-12-18** (as recommended) |
+| D-05 | Roblox Studio MCP setup on your PC | You enable it once (guide in PR); PM verifies tools in the first M1 session | **Approved 2026-12-18** (as recommended) |
+| D-06 | Confirm the Roblox account connected to ForgeGUI publishing is yours | Confirm | **Approved 2026-12-18** (as recommended) |
+| D-07 | Project Manager model | You asked for Sonnet; this planning session ran on Opus. Switch the PM session to Sonnet from M1 on. | **Approved 2026-12-18** (as recommended) |
 
 ## Spec review: contradictions and gaps (resolved by proposal, needing D-01 approval)
 
@@ -32,3 +32,4 @@ Every CEO decision is recorded here with a date. Approved items change only with
 | Date | ID | Decision | By |
 |---|---|---|---|
 | 2026-12-18 | – | Project working title "Brainrot Factory"; CEO spec received | Hokie |
+| 2026-12-18 | D-01…D-07 | Milestone 0 plan approved with all PM recommendations, incl. spec-review proposals 1–10. Concept-sheet budget: max 12 image generations. Start Milestone 1. | Hokie |

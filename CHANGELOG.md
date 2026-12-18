@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-dev – Milestone 1 (code-complete, NOT playtested) – 2026-12-18
+
+- Rojo project (`default.project.json`, rokit pins rojo 7.4.4).
+- Shared config: materials, creatures, recipes, economy, machine states, remotes, factory layout.
+- Server: one central 5 Hz tick; data (DataStore with session-only fallback), inventory, plot, production, conveyor, quality, orders, tutorial, rate limiter.
+- Placeholder factory, machines, Toastopod and Gloopcake built from parts in code. No asset IDs.
+- Client HUD in code: coins, level/XP, objective, recipe picker, orders, QC tap, toasts.
+- Static checks: `rojo build` OK; `luau-lsp analyze` (strict) 0 errors, 0 warnings.
+
 ## 0.0.1 – Milestone 0 (planning) – 2026-12-18
 
 - Added studio rules (`CLAUDE.md`) and planning docs: game design, art guide, architecture, roadmap, tasks, asset registry, QA report, decisions.

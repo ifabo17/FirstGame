@@ -19,10 +19,11 @@
 
 | Task | Owner | Status |
 |---|---|---|
-| Rojo project, config modules, remotes skeleton | luau-developer | In progress |
-| Server services: data, inventory, production, conveyor, QC, orders | luau-developer | In progress |
-| Minimal functional HUD (coins, objective, prompts) | luau-developer | In progress |
-| Code review of M1 scripts | PM | Not started |
+| Rojo project, config modules, remotes skeleton | luau-developer | Done (code-complete) |
+| Server services: data, inventory, production, conveyor, QC, orders | luau-developer | Done (code-complete) |
+| Minimal functional HUD (coins, objective, prompts) | luau-developer | Done (code-complete) |
+| Code review of M1 scripts | PM | Done |
 | Set up Roblox Studio MCP + Rojo on CEO PC | CEO | Waiting |
-| Placeholder factory geometry in Studio | luau-developer (Studio lock) | Blocked on Studio MCP |
+| Placeholder factory geometry | luau-developer | Done: built from code by FactoryBuilder (no Studio edits needed) |
+| First playtest by CEO (open .rbxl, press Play) | CEO | Waiting |
 | QA pass with playtest evidence | qa-tester | Blocked on Studio MCP |

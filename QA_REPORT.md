@@ -35,3 +35,8 @@ Evidence: console line / screenshot
 
 ### Milestone 0 (2026-12-18)
 No build exists. No gameplay tests run. All checks: **NOT RUN**.
+
+### Milestone 1, static only (2026-12-18)
+- `rojo build`: PASS. `luau-lsp analyze` v1.71.0 strict: PASS (0 errors, 0 warnings).
+- Q02–Q06, Q09, Q12, Q13: **NOT RUN** (no Studio playtest yet).
+- Known gaps: late joiners don't see creatures already on the belt; tutorial has objective text only (arrows/highlights are M2).

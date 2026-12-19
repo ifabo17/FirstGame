@@ -30,6 +30,10 @@ M.MoveSpeedMaxLevel = 5
 function M.walkSpeed(upgradeLevel: number): number
 	return M.BaseWalkSpeed * (1 + M.MoveSpeedBonusPerLevel * math.clamp(upgradeLevel, 0, M.MoveSpeedMaxLevel))
 end
+-- Reward for one finished build of a creature with the given base value and tier (server and UI share this).
+function M.buildReward(baseValue: number, tier: number): (number, number)
+	return math.floor(baseValue * M.BuildReward.coinsFractionOfValue), M.BuildReward.xpPerTier * tier
+end
 M.MaxBatch = 20 -- most creatures one Build press can queue
 
 -- Upgrade scaling (upgrades are bought later; used now for the 'potential' rate shown above the machines).

@@ -2,6 +2,9 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Each finished build shows a toast with its reward; the recipe menu shows build reward (per build and for the batch) and order value for discovered recipes.
+- Fix: the 'storage full' announcement on collector pads now only appears the moment you step on a pad that cannot collect anything, never a moment after you collected.
+
 - Walk speed raised from 16 to 20; MovementService has the hook for a future percentage Movement Speed upgrade.
 
 - Building a creature now pays a base reward (20% of its value in coins, 5 XP per tier), no toast.

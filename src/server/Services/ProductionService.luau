@@ -46,9 +46,8 @@ local state: { [Player]: PlayerProd } = {}
 local tickers: { (number) -> () } = {}
 local acc = 0
 local assemblerModel: Model? = nil
-local fullToastAt: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
-local collect: (Player, string) -> ()
-local pads: { { part: BasePart, material: string } } = {}
+local collect: (Player, string, boolean) -> ()
+local pads: { { part: BasePart, material: string, inside: boolean } } = {}
 
 local M = {}
 
@@ -119,9 +118,11 @@ local function finishAssembly(player: Player, st: PlayerProd, now: number)
 	ConveyorService.Spawn(player, species)
 	local d = PlayerDataService.Data(player)
 	local def = CreatureDefinitions.get(species)
-	if def then -- base reward for building (no toast: batches would spam; the HUD counters update)
-		EconomyService.AddCoins(player, math.floor(def.baseValue * EconomyConfig.BuildReward.coinsFractionOfValue))
-		EconomyService.AddXP(player, EconomyConfig.BuildReward.xpPerTier * def.tier)
+	if def then -- base reward for every finished build (builds are ~5 s apart, so one toast each is fine)
+		local coins, xp = EconomyConfig.buildReward(def.baseValue, def.tier)
+		EconomyService.AddCoins(player, coins)
+		EconomyService.AddXP(player, xp)
+		NotifyService.Send(player, "success", ("%s built! +%d coins, +%d XP"):format(def.displayName, coins, xp))
 	end
 	if d and def and not d.discovered[species] then
 		d.discovered[species] = { bestQuality = "Standard", firstAt = os.time() }
@@ -178,9 +179,11 @@ local function tick(now: number)
 			for _, pad in pads do
 				local rel = pad.part.CFrame:PointToObjectSpace(root.Position)
 				local half = pad.part.Size / 2
-				if math.abs(rel.X) <= half.X and math.abs(rel.Z) <= half.Z and math.abs(rel.Y) <= 8 then
-					collect(owner, pad.material)
+				local on = math.abs(rel.X) <= half.X and math.abs(rel.Z) <= half.Z and math.abs(rel.Y) <= 8
+				if on then
+					collect(owner, pad.material, not pad.inside)
 				end
+				pad.inside = on
 			end
 		end
 	end
@@ -196,7 +199,8 @@ local function toastNotOwner(player: Player)
 end
 
 -- Called by the server when the owner stands on a collect pad (no remote involved, so no client input to trust).
-collect = function(player: Player, material: string)
+-- announce = true only on the moment the owner steps onto the pad (so 'full' is never a delayed surprise).
+collect = function(player: Player, material: string, announce: boolean)
 	if not PlotService.IsOwner(player) then
 		return
 	end
@@ -211,9 +215,7 @@ collect = function(player: Player, material: string)
 	local wasFull = stock >= dispenserCap(player)
 	local moved = InventoryService.AddMaterial(player, material, stock)
 	if moved <= 0 then
-		local last = fullToastAt[player] or 0
-		if os.clock() - last > 4 then
-			fullToastAt[player] = os.clock()
+		if announce then
 			NotifyService.Send(player, "error", "Storage full for " .. material .. "! Spend some first.")
 		end
 		return
@@ -311,7 +313,7 @@ function M.Start()
 		if d:IsA("BasePart") and d.Name == "CollectPad" then
 			local material = d:GetAttribute("Material")
 			if type(material) == "string" then
-				table.insert(pads, { part = d, material = material })
+				table.insert(pads, { part = d, material = material, inside = false })
 			end
 		end
 	end

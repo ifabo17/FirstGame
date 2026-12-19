@@ -153,7 +153,8 @@ function M.Init(gui: ScreenGui)
 	previewHolder.Size = UDim2.fromScale(1, 0.72)
 	previewHolder.Parent = result
 
-	local status = Ui.label(panel, "Status", "", UDim2.new(1, 0, 0, 20), UDim2.new(), 16)
+	local status = Ui.label(panel, "Status", "", UDim2.new(1, 0, 0, 0), UDim2.new(), 15)
+	status.AutomaticSize = Enum.AutomaticSize.Y
 	status.LayoutOrder = 5
 	center(status)
 
@@ -323,10 +324,11 @@ function M.Init(gui: ScreenGui)
 		setSlot(slotA, slotAText, selected[1])
 		setSlot(slotB, slotBText, selected[2])
 		local recipe = if #selected == 2 then RecipeDefinitions.lookup(selected[1], selected[2]) else nil
+		local statusRecipe: any = nil
 		-- Never reveal an undiscovered creature (or whether the pair is valid): only show what was built before.
 		if recipe and discovered[recipe.creatureId] then
 			setResult(recipe.creatureId)
-			status.Text = ("Costs %dx of each material"):format(recipe.cost)
+			statusRecipe = recipe
 			status.TextColor3 = Color3.fromHex("#72E56C")
 		else
 			setResult(nil)
@@ -342,6 +344,16 @@ function M.Init(gui: ScreenGui)
 		end
 		qty = math.clamp(qty, 1, maxN)
 		qtyLabel.Text = "x" .. qty
+		if statusRecipe then
+			local def = CreatureDefinitions.get(statusRecipe.creatureId)
+			local coins, xp = 0, 0
+			if def then
+				coins, xp = EconomyConfig.buildReward(def.baseValue, def.tier)
+			end
+			local orderValue = if def then math.floor(def.baseValue * EconomyConfig.OrderCoinMultiplier) else 0
+			status.Text = ("Costs %dx of each material\nBuild reward: +%d coins, +%d XP each (x%d = +%d coins, +%d XP)\nSold in an order: ~%d coins each"):format(
+				statusRecipe.cost, coins, xp, qty, coins * qty, xp * qty, orderValue)
+		end
 		minus.BackgroundTransparency = if qty > 1 then 0 else 0.6
 		plusBtn.BackgroundTransparency = if qty < maxN then 0 else 0.6
 		maxBtn.BackgroundTransparency = if qty < maxN then 0 else 0.6

@@ -84,7 +84,7 @@ Future designs (documentation only, no assets until approved): **Gearslug** (Scr
 
 ## 8. Economy and progression (starting values, all configurable)
 
-**Build reward (CEO 2026-12-19):** every finished build pays a small base reward: coins = 20% of the creature's base value (Toastopod 5). Shipping to orders still pays the larger reward. **Quality bonus (PM proposal, needs OK):** since XP is gone, a Fine/Perfect scan adds +25%/+50% of the creature's value in coins on shipping.
+**Build reward (CEO 2026-12-19):** every finished build pays a small base reward: coins = 50% of the creature's base value (Toastopod 5). Shipping to orders still pays the larger reward. **Quality bonus (PM proposal, needs OK):** since XP is gone, a Fine/Perfect scan adds +25%/+50% of the creature's value in coins on shipping.
 
 | Value | Start |
 |---|---|

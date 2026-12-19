@@ -17,7 +17,7 @@ M.DispenserPrefill = 2 -- "pre-filled" so the first collect is satisfying (GAME_
 
 M.AssemblySeconds = 5
 -- Every finished build pays a small guaranteed coin reward (CEO 2026-12-19), on top of order/ship rewards.
-M.BuildReward = { coinsFractionOfValue = 0.2 }
+M.BuildReward = { coinsFractionOfValue = 0.5 }
 -- Walk speed (Roblox default is 16). A future coin upgrade adds +MoveSpeedBonusPerLevel (a percentage) per level.
 M.BaseWalkSpeed = 20
 M.MoveSpeedBonusPerLevel = 0.08

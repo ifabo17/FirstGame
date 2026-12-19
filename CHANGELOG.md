@@ -53,3 +53,5 @@
 - Added five specialist subagents in `.claude/agents/`.
 - Verified ForgeGUI MCP capabilities (no generation). Roblox Studio MCP not yet set up.
 - No game code, no Studio changes, no generated assets, nothing published.
+
+- 0.1.2-dev: build reward raised to 50% of base value; identical orders are never shown together (v23).

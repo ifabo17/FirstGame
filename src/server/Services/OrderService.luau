@@ -33,7 +33,16 @@ local function shuffle(list: { string })
 end
 
 -- Mixed orders: when 2+ creatures are unlocked, an order asks for 2..OrderMaxKinds DIFFERENT creatures.
-local function generate(player: Player): Types.OrderView?
+local function signature(order: Types.OrderView): string
+	local parts: { string } = {}
+	for _, it in order.items do
+		table.insert(parts, it.species .. "x" .. it.qty)
+	end
+	table.sort(parts)
+	return table.concat(parts, ",")
+end
+
+local function generateOnce(player: Player): Types.OrderView?
 	local pool: { string } = {}
 	for _, id in CreatureDefinitions.Order do
 		if EconomyService.IsCreatureUnlocked(player, id) then
@@ -61,6 +70,26 @@ local function generate(player: Player): Types.OrderView?
 	}
 end
 
+-- Never offer two identical orders at once: retry a few times, otherwise leave the slot empty for now.
+local function generate(player: Player): Types.OrderView?
+	local taken: { [string]: boolean } = {}
+	for _, sl in slots[player] or {} do
+		if sl.order then
+			taken[signature(sl.order)] = true
+		end
+	end
+	for _ = 1, 12 do
+		local o = generateOnce(player)
+		if o == nil then
+			return nil
+		end
+		if not taken[signature(o)] then
+			return o
+		end
+	end
+	return nil
+end
+
 function M.Init()
 	StateService.RegisterProvider(function(player, snap)
 		local list = {}
@@ -80,6 +109,7 @@ end
 function M.PlayerReady(player: Player)
 	nextId[player] = 0
 	local list: { Slot } = {}
+	slots[player] = list
 	for i = 1, EconomyConfig.OrderSlots do
 		local order: Types.OrderView? = nil
 		if i == 1 then

@@ -28,7 +28,7 @@ end
 
 function M.MaterialCap(player: Player): number
 	local d = PlayerDataService.Data(player)
-	return EconomyConfig.storageCap(if d then d.upgrades.storage else 0)
+	return EconomyConfig.storageCap(if d then d.upgrades.storage else 0, if d then d.rebirths else 0)
 end
 
 function M.Count(player: Player, id: string): number

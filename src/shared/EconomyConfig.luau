@@ -13,9 +13,11 @@ M.StartingMaterials = { scrap = 4, snack = 4, slime = 0, foam = 0, spark = 0 }
 -- Storage capacity per material, indexed by (upgrades.storage + 1).
 M.StorageCapByLevel = { 10, 15, 20, 30, 40 }
 M.CreatureStorageCap = 20
+-- Rebirth (system comes later): each rebirth raises the max carried per material and the dispenser stock cap.
+M.RebirthCapBonus = 10
 
 M.DispenserIntervalSeconds = 3 -- 1 unit / 3 s per unlocked material
-M.DispenserCapacity = 10
+M.DispenserCapacity = 10 -- base; + RebirthCapBonus per rebirth
 M.DispenserPrefill = 4 -- "pre-filled" so the first collect is satisfying (GAME_DESIGN §9)
 
 M.AssemblySeconds = 5
@@ -73,9 +75,9 @@ function M.xpForNextLevel(level: number): number
 	return need
 end
 
-function M.storageCap(storageUpgradeLevel: number): number
+function M.storageCap(storageUpgradeLevel: number, rebirths: number?): number
 	local idx = math.clamp(storageUpgradeLevel + 1, 1, #M.StorageCapByLevel)
-	return M.StorageCapByLevel[idx]
+	return M.StorageCapByLevel[idx] + math.max(0, rebirths or 0) * M.RebirthCapBonus
 end
 
 return M

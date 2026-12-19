@@ -11,7 +11,7 @@ local PlotService = require(script.Parent.PlotService)
 local RateLimiter = require(script.Parent.RateLimiter)
 
 local STEP_TEXT = {
-	"Grab materials! Collect Snack and Scrap from the dispenser.",
+	"Grab materials! Step on the glowing Snack and Scrap pads.",
 	"Open the recipe terminal, pick Snack + Scrap, press Build.",
 	"Your Toastopod is being built...",
 	"Tap in the green when the scanner starts!",

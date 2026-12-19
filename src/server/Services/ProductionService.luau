@@ -44,8 +44,17 @@ local state: { [Player]: PlayerProd } = {}
 local tickers: { (number) -> () } = {}
 local acc = 0
 local assemblerModel: Model? = nil
+local fullToastAt: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
+local collect: (Player, string) -> ()
+local pads: { { part: BasePart, material: string } } = {}
 
 local M = {}
+
+-- Dispenser stock cap: base + rebirth bonus (rebirth system comes later; defaults to 0 rebirths).
+local function dispenserCap(player: Player): number
+	local d = PlayerDataService.Data(player)
+	return EconomyConfig.DispenserCapacity + (if d then d.rebirths else 0) * EconomyConfig.RebirthCapBonus
+end
 
 function M.AddTicker(fn: (number) -> ())
 	table.insert(tickers, fn)
@@ -74,7 +83,7 @@ local function updateLamps(player: Player, st: PlayerProd, now: number)
 	local plot = PlotService.GetPlot()
 	local anyFull, anyStock = false, false
 	for _, n in st.stock do
-		if n >= EconomyConfig.DispenserCapacity then
+		if n >= dispenserCap(player) then
 			anyFull = true
 		end
 		if n > 0 then
@@ -125,10 +134,10 @@ local function tick(now: number)
 		local changed = false
 		for id, nextAt in st.nextAt do
 			local n = st.stock[id]
-			if n >= EconomyConfig.DispenserCapacity then
+			if n >= dispenserCap(owner) then
 				st.nextAt[id] = now + interval -- full: stop producing, restart timer on collect
 			elseif now >= nextAt then
-				local units = math.min(math.floor((now - nextAt) / interval) + 1, EconomyConfig.DispenserCapacity - n)
+				local units = math.min(math.floor((now - nextAt) / interval) + 1, dispenserCap(owner) - n)
 				st.stock[id] = n + units
 				st.nextAt[id] = nextAt + units * interval
 				changed = true
@@ -144,6 +153,19 @@ local function tick(now: number)
 		end
 		updateLamps(owner, st, now)
 	end
+	if owner and st then
+		local char = owner.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			for _, pad in pads do
+				local rel = pad.part.CFrame:PointToObjectSpace(root.Position)
+				local half = pad.part.Size / 2
+				if math.abs(rel.X) <= half.X and math.abs(rel.Z) <= half.Z and math.abs(rel.Y) <= 8 then
+					collect(owner, pad.material)
+				end
+			end
+		end
+	end
 	for _, fn in tickers do
 		fn(now)
 	end
@@ -155,13 +177,10 @@ local function toastNotOwner(player: Player)
 	NotifyService.Send(player, "info", if o then ("This is %s's factory."):format(o.DisplayName) else "No factory available.")
 end
 
-local function collect(player: Player, material: string)
-	local rl = EconomyConfig.RateLimits.Prompt
-	if not RateLimiter.allow(player, "Prompt", rl.rate, rl.burst) then
-		return
-	end
+-- Called by the server when the owner stands on a collect pad (no remote involved, so no client input to trust).
+collect = function(player: Player, material: string)
 	if not PlotService.IsOwner(player) then
-		return toastNotOwner(player)
+		return
 	end
 	local st = state[player]
 	if not st or not MaterialDefinitions.isValid(material) or not EconomyService.IsMaterialUnlocked(player, material) then
@@ -169,12 +188,17 @@ local function collect(player: Player, material: string)
 	end
 	local stock = st.stock[material] or 0
 	if stock <= 0 then
-		return NotifyService.Send(player, "info", "Nothing to collect yet.")
+		return
 	end
-	local wasFull = stock >= EconomyConfig.DispenserCapacity
+	local wasFull = stock >= dispenserCap(player)
 	local moved = InventoryService.AddMaterial(player, material, stock)
 	if moved <= 0 then
-		return NotifyService.Send(player, "error", "Storage is full for " .. material .. ".")
+		local last = fullToastAt[player] or 0
+		if os.clock() - last > 4 then
+			fullToastAt[player] = os.clock()
+			NotifyService.Send(player, "error", "Storage full for " .. material .. "! Spend some first.")
+		end
+		return
 	end
 	st.stock[material] = stock - moved
 	if wasFull then
@@ -255,13 +279,11 @@ end
 function M.Start()
 	assemblerModel = PlotService.GetPlot():FindFirstChild("Assembler") :: Model?
 	for _, d in PlotService.GetPlot():GetDescendants() do
-		if d:IsA("ProximityPrompt") and d.Name == "CollectPrompt" then
-			local material = d.Parent and d.Parent:GetAttribute("Material")
-			d.Triggered:Connect(function(player: Player)
-				if type(material) == "string" then
-					collect(player, material)
-				end
-			end)
+		if d:IsA("BasePart") and d.Name == "CollectPad" then
+			local material = d:GetAttribute("Material")
+			if type(material) == "string" then
+				table.insert(pads, { part = d, material = material })
+			end
 		end
 	end
 	Remotes.get("StartAssembly").OnServerEvent:Connect(startAssembly)

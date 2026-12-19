@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1-dev – 2026-12-19
+
+- Fix: client boot race (client scripts now nested in StarterPlayerScripts/Client); boot diagnostics banner.
+- Collecting: step-on pads replace the E prompt; bigger stations; material caps scale with `rebirths` (field added, rebirth system later).
+
 ## 0.1.0-dev – Milestone 1 (code-complete, NOT playtested) – 2026-12-18
 
 - Rojo project (`default.project.json`, rokit pins rojo 7.4.4).

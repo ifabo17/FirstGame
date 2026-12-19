@@ -9,10 +9,13 @@ M.FloorSize = Vector3.new(64, 1, 52)
 M.PlotOrigin = Vector3.new(0, 0, 0)
 
 M.DispenserBins = {
-	{ material = "snack", pos = Vector3.new(-8, 0, -22) },
+	{ material = "snack", pos = Vector3.new(-13, 0, -22) },
 	{ material = "scrap", pos = Vector3.new(0, 0, -22) },
-	{ material = "slime", pos = Vector3.new(8, 0, -22) },
+	{ material = "slime", pos = Vector3.new(13, 0, -22) },
 }
+M.DispenserBaseSize = Vector3.new(9, 8, 7) -- bigger stations (was 6x6x6)
+M.CollectPadSize = Vector3.new(9, 0.4, 7) -- step-on collect pad in front of each station
+M.CollectPadOffsetZ = 7.5 -- pad centre distance in front of the bin (toward the factory)
 M.RecipeTerminalPos = Vector3.new(-24, 0, -6)
 M.AssemblerPos = Vector3.new(-10, 0, -6)
 M.ScannerPos = Vector3.new(22, 0, 8)

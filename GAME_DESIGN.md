@@ -34,7 +34,7 @@ Design guardrails: no step needs more than one interaction; every wait is short 
 
 Each has: 3D model, icon, color, silhouette, ID, configurable production rate and storage capacity (values in §8).
 
-**Dispensers** produce passively up to capacity. The player walks up and presses one prompt to collect everything stored (no repeated clicking). A full dispenser shows the "Blocked/Full" state and stops producing.
+**Dispensers** produce passively up to capacity. The player **steps onto a glowing pad** in front of the station and collects automatically (no button, no repeated clicking); standing there keeps collecting as it refills. Max carried per material and the dispenser stock cap both rise with **rebirths** (+10 each; rebirth system itself comes later, CEO request 2026-12-19). Stations are large (9×8×7 studs) so they read from across the factory. A full dispenser shows the "Blocked/Full" state and stops producing.
 
 ## 4. Recipes and discovery
 

@@ -37,6 +37,7 @@ local function defaultData(): { [string]: any }
 		upgrades = { dispenserSpeed = 0, storage = 0, assemblerSpeed = 0, orderBoard = 0, autoLoader = 0 },
 		display = {},
 		tutorialDone = false,
+		rebirths = 0, -- rebirth system comes later; raises material caps
 	}
 end
 

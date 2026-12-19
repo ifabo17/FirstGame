@@ -70,6 +70,7 @@ QC timing: server records when the needle started; the client sends only "tapped
   upgrades = { dispenserSpeed = 0, storage = 0, assemblerSpeed = 0, orderBoard = 0, autoLoader = 0 },
   display = { [slot] = speciesId },
   tutorialDone = false,
+  rebirths = 0,                                -- raises material caps; system added later
 }
 ```
 

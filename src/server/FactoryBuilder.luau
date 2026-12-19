@@ -53,12 +53,28 @@ local function buildDispenser(plot: Model)
 	m.Name = "Dispenser"
 	for _, bin in FactoryLayout.DispenserBins do
 		local def = MaterialDefinitions.Defs[bin.material :: Types.MaterialId]
-		mk(m, "Base_" .. bin.material, Vector3.new(6, 6, 6), CFrame.new(bin.pos + Vector3.new(0, 3, 0)), GRAY)
-		local jar = mk(m, "Bin_" .. bin.material, Vector3.new(4, 3, 4), CFrame.new(bin.pos + Vector3.new(0, 7.5, 0)), def.color, Enum.Material.SmoothPlastic)
-		jar:SetAttribute("Material", bin.material)
-		prompt(jar, "CollectPrompt", "Collect " .. def.displayName, "Dispenser")
+		local bs = FactoryLayout.DispenserBaseSize
+		mk(m, "Base_" .. bin.material, bs, CFrame.new(bin.pos + Vector3.new(0, bs.Y / 2, 0)), GRAY)
+		mk(m, "Bin_" .. bin.material, Vector3.new(7, 5, 5), CFrame.new(bin.pos + Vector3.new(0, bs.Y + 2.5, 0)), def.color, Enum.Material.SmoothPlastic)
+		-- Step-on pad: glows in the material colour; the server collects while the owner stands on it.
+		local pad = mk(m, "CollectPad", FactoryLayout.CollectPadSize, CFrame.new(bin.pos + Vector3.new(0, 0.2, FactoryLayout.CollectPadOffsetZ)), def.color, Enum.Material.Neon)
+		pad.CanCollide = false
+		pad:SetAttribute("Material", bin.material)
+		local sg = Instance.new("SurfaceGui")
+		sg.Face = Enum.NormalId.Top
+		sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		sg.PixelsPerStud = 30
+		sg.Parent = pad
+		local lbl = Instance.new("TextLabel")
+		lbl.Size = UDim2.fromScale(1, 1)
+		lbl.BackgroundTransparency = 1
+		lbl.Text = "STEP HERE\n" .. string.upper(def.displayName)
+		lbl.TextColor3 = Color3.fromRGB(20, 25, 35)
+		lbl.Font = Enum.Font.GothamBold
+		lbl.TextScaled = true
+		lbl.Parent = sg
 	end
-	lamp(m, FactoryLayout.DispenserBins[2].pos + Vector3.new(0, 10, 0))
+	lamp(m, FactoryLayout.DispenserBins[2].pos + Vector3.new(0, 13, 0))
 	m.Parent = plot
 end
 

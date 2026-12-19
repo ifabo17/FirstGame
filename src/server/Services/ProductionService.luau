@@ -119,6 +119,10 @@ local function finishAssembly(player: Player, st: PlayerProd, now: number)
 	ConveyorService.Spawn(player, species)
 	local d = PlayerDataService.Data(player)
 	local def = CreatureDefinitions.get(species)
+	if def then -- base reward for building (no toast: batches would spam; the HUD counters update)
+		EconomyService.AddCoins(player, math.floor(def.baseValue * EconomyConfig.BuildReward.coinsFractionOfValue))
+		EconomyService.AddXP(player, EconomyConfig.BuildReward.xpPerTier * def.tier)
+	end
 	if d and def and not d.discovered[species] then
 		d.discovered[species] = { bestQuality = "Standard", firstAt = os.time() }
 		PlayerDataService.MarkDirty(player)

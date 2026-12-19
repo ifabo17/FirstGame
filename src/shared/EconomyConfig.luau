@@ -21,6 +21,8 @@ M.DispenserCapacity = 10 -- base; + RebirthCapBonus per rebirth
 M.DispenserPrefill = 2 -- "pre-filled" so the first collect is satisfying (GAME_DESIGN §9)
 
 M.AssemblySeconds = 5
+-- Every finished build pays a small guaranteed reward (CEO 2026-12-19), on top of order/ship rewards.
+M.BuildReward = { coinsFractionOfValue = 0.2, xpPerTier = 5 }
 M.MaxBatch = 20 -- most creatures one Build press can queue
 
 -- Upgrade scaling (upgrades are bought later; used now for the 'potential' rate shown above the machines).

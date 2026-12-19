@@ -84,6 +84,8 @@ Future designs (documentation only, no assets until approved): **Gearslug** (Scr
 
 ## 8. Economy and progression (starting values, all configurable)
 
+**Build reward (CEO 2026-12-19):** every finished build pays a small base reward: coins = 20% of the creature's base value (Toastopod 5) and 5 XP × tier. Shipping to orders still pays the larger reward.
+
 | Value | Start |
 |---|---|
 | Starting coins | 50 |

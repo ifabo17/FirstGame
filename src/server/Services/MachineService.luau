@@ -11,6 +11,7 @@ local StateService = require(script.Parent.StateService)
 local NotifyService = require(script.Parent.NotifyService)
 local EconomyService = require(script.Parent.EconomyService)
 local PlotService = require(script.Parent.PlotService)
+local InventoryService = require(script.Parent.InventoryService)
 
 local M = {}
 
@@ -80,10 +81,11 @@ local function buy(player: Player)
 		d.machines = {}
 	end
 	d.machines[MACHINE] = true
+	InventoryService.AddMaterial(player, "slime", EconomyConfig.Mk2SlimeBonus)
 	PlayerDataService.MarkDirty(player)
 	StateService.MarkDirty(player)
 	applyVisuals(player)
-	NotifyService.Send(player, "success", cfg.name .. " online! New recipe unlocked: Gloopcake (needs Slime).")
+	NotifyService.Send(player, "success", cfg.name .. " online! New recipe unlocked: Gloopcake. +" .. EconomyConfig.Mk2SlimeBonus .. " free Slime!")
 end
 
 local function standingOnPad(player: Player): boolean

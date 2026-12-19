@@ -3,7 +3,8 @@
 local M = {}
 
 M.StartingCoins = 50
-M.StartingMaterials = { scrap = 2, snack = 2, slime = 0, foam = 0, spark = 0 } -- exactly one Toastopod (recipe costs 2 + 2)
+M.StartingMaterials = { scrap = 0, snack = 0, slime = 0, foam = 0, spark = 0 } -- collect everything from the pads
+M.Mk2SlimeBonus = 3 -- free Slime when Assembler Mk2 is bought, so Gloopcake can be built right away
 
 -- Storage capacity per material, indexed by (upgrades.storage + 1).
 M.StorageCapByLevel = { 10, 15, 20, 30, 40 }

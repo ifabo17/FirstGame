@@ -57,3 +57,5 @@
 - 0.1.2-dev: build reward raised to 50% of base value; identical orders are never shown together (v23).
 
 - 0.1.3-dev: auto-ship from the belt (ship pad removed); full storage sells the creature; start with 0 materials, Mk2 gives 3 Slime; materials HUD on the left; discovery popup ZIndex fix (v24-v27).
+
+- 0.1.4-dev (v28): variety bonus on mixed orders (+15%/extra kind), first-discovery reward (2x base value), first-Perfect reward per creature (4x base value) with a [Perfect] tag in the recipe book.

@@ -126,7 +126,9 @@ local function finishAssembly(player: Player, st: PlayerProd, now: number)
 	if d and def and not d.discovered[species] then
 		d.discovered[species] = { bestQuality = "Standard", firstAt = os.time() }
 		PlayerDataService.MarkDirty(player)
-		NotifyService.Send(player, "success", "New recipe discovered: " .. def.displayName .. "!")
+		local bonus = def.baseValue * EconomyConfig.DiscoveryRewardMultiplier
+		EconomyService.AddCoins(player, bonus)
+		NotifyService.Send(player, "success", ("New recipe discovered: %s! +%d coins"):format(def.displayName, bonus))
 	end
 	if a.remaining > 0 then -- batch: start the next one right away (materials were paid up front)
 		a.remaining -= 1

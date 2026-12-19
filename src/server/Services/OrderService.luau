@@ -64,7 +64,7 @@ local function generateOnce(player: Player): Types.OrderView?
 	nextId[player] += 1
 	return {
 		id = nextId[player], items = items,
-		coins = math.floor(value * EconomyConfig.OrderCoinMultiplier),
+		coins = math.floor(value * EconomyConfig.OrderCoinMultiplier * (1 + EconomyConfig.OrderVarietyBonusPerExtraKind * (kinds - 1))),
 	}
 end
 

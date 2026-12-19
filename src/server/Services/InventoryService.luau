@@ -21,6 +21,13 @@ function M.Init()
 		for id in d.discovered do
 			seen[id] = true
 		end
+		local perfect: { [string]: boolean } = {}
+		for id, entry in d.discovered do
+			if entry.bestQuality == "Perfect" then
+				perfect[id] = true
+			end
+		end
+		snap.perfect = perfect -- creatures you have scanned as Perfect at least once
 		snap.discovered = seen -- creature ids already built; the client shows "???" for the rest
 		snap.storageCap = M.MaterialCap(player)
 		local n = 0

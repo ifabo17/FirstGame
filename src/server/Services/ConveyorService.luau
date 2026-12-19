@@ -15,6 +15,10 @@ local PlotService = require(script.Parent.PlotService)
 local QualityService = require(script.Parent.QualityService)
 local StateService = require(script.Parent.StateService)
 local TutorialService = require(script.Parent.TutorialService)
+local EconomyService = require(script.Parent.EconomyService)
+local NotifyService = require(script.Parent.NotifyService)
+local EconomyConfig = require(Shared:WaitForChild("EconomyConfig"))
+local CreatureDefinitions = require(Shared:WaitForChild("CreatureDefinitions"))
 
 export type Record = {
 	id: string,
@@ -58,6 +62,14 @@ function M.Start()
 		local d = PlayerDataService.Data(rec.owner)
 		local entry = d and d.discovered[rec.species]
 		if entry and (QUALITY_RANK[entry.bestQuality] or 0) < QUALITY_RANK[quality] then
+			if quality == "Perfect" then -- first Perfect of this creature: collection reward
+				local def = CreatureDefinitions.get(rec.species)
+				if def then
+					local bonus = def.baseValue * EconomyConfig.PerfectFirstBonusMultiplier
+					EconomyService.AddCoins(rec.owner, bonus)
+					NotifyService.Send(rec.owner, "success", ("First Perfect %s! +%d coins"):format(def.displayName, bonus))
+				end
+			end
 			entry.bestQuality = quality
 			PlayerDataService.MarkDirty(rec.owner)
 		end

@@ -257,7 +257,7 @@ function M.Init(gui: ScreenGui)
 
 	local refresh: () -> () -- defined below; recipe rows call it
 
-	local function refreshBook(discovered: { [string]: boolean }, unlockedCreatures: { [string]: boolean })
+	local function refreshBook(discovered: { [string]: boolean }, unlockedCreatures: { [string]: boolean }, perfect: { [string]: boolean })
 		for _, c in book:GetChildren() do
 			if c:IsA("GuiObject") then
 				c:Destroy()
@@ -279,6 +279,9 @@ function M.Init(gui: ScreenGui)
 				if known then
 					local def = CreatureDefinitions.get(r.creatureId)
 					text = ("%s  =  %dx %s + %dx %s"):format(def and def.displayName or r.creatureId, r.cost, MaterialDefinitions.Defs[r.a].displayName, r.cost, MaterialDefinitions.Defs[r.b].displayName)
+					if perfect[r.creatureId] then
+						text ..= "   [Perfect]"
+					end
 				else
 					text = "???  =  ? + ?"
 				end
@@ -357,7 +360,7 @@ function M.Init(gui: ScreenGui)
 		build.Text = if qty > 1 then ("BUILD x%d"):format(qty) else "BUILD"
 		build.Active = #selected == 2
 		build.BackgroundTransparency = if #selected == 2 then 0 else 0.6
-		refreshBook(discovered, s.unlockedCreatures or {})
+		refreshBook(discovered, s.unlockedCreatures or {}, s.perfect or {})
 	end
 
 	local function rebuildTiles(unlocked: { string }, mats: { [string]: number })

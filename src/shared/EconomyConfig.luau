@@ -30,6 +30,9 @@ end
 function M.buildReward(baseValue: number): number
 	return math.floor(baseValue * M.BuildReward.coinsFractionOfValue)
 end
+M.DiscoveryRewardMultiplier = 2 -- coins = this x baseValue, paid once when a creature is built for the first time
+M.PerfectFirstBonusMultiplier = 4 -- coins = this x baseValue, paid once per creature the first time a Perfect one is scanned
+M.OrderVarietyBonusPerExtraKind = 0.15 -- mixed orders pay +15% per extra creature type
 M.MaxBatch = 20 -- most creatures one Build press can queue
 
 -- Upgrade scaling (upgrades are bought later; used now for the 'potential' rate shown above the machines).

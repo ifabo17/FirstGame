@@ -2,6 +2,8 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Recipe terminal redesign: material tiles, build card (A + B → result preview), recipe book. Undiscovered creatures show "???"; a reveal popup shows the creature the first time it is built.
+
 - Fix: client boot race (client scripts now nested in StarterPlayerScripts/Client); boot diagnostics banner.
 - Collecting: step-on pads replace the E prompt; bigger stations; material caps scale with `rebirths` (field added, rebirth system later).
 

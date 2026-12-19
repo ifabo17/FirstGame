@@ -17,6 +17,11 @@ function M.Init()
 			return
 		end
 		snap.materials = table.clone(d.materials)
+		local seen: { [string]: boolean } = {}
+		for id in d.discovered do
+			seen[id] = true
+		end
+		snap.discovered = seen -- creature ids already built; the client shows "???" for the rest
 		snap.storageCap = M.MaterialCap(player)
 		local n = 0
 		for _, c in d.creatures do

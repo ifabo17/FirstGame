@@ -38,3 +38,10 @@ Every CEO decision is recorded here with a date. Approved items change only with
 |---|---|---|---|
 | 2026-12-18 | – | Project working title "Brainrot Factory"; CEO spec received | Hokie |
 | 2026-12-18 | D-01…D-07 | Milestone 0 plan approved with all PM recommendations, incl. spec-review proposals 1–10. Concept-sheet budget: max 12 image generations. Start Milestone 1. | Hokie |
+
+## D-13 (PROPOSED 2026-12-19): Hybrid core loop (automate repeat clicks, keep decisions)
+CEO chose "Hybrid: automate, keep decisions" (direction only; details below need approval).
+- Automate the repeat clicks through coin upgrades: Auto-Collector per station (materials go straight to storage; first level cheap), Auto-Repeat on the assembler (repeats the last recipe while materials last), belt + scanning + shipping already automatic (v27).
+- Player keeps the decisions: which recipe to build, order filling priorities, what to buy, collection goals (discovery, Perfect, variety bonus).
+- Active play still pays more (e.g. orders and Perfect/variety bonuses need choices; idle income is lower).
+- Conflict to resolve: auto-ship was reserved for a rebirth reward (CEO, earlier); v27 ships automatically. Awaiting CEO answer.

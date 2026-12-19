@@ -14,22 +14,22 @@ M.DispenserBins = {
 	{ material = "slime", pos = Vector3.new(16, 0, -31.5) },
 }
 M.DispenserBaseSize = Vector3.new(12, 10, 9) -- big stations (was 6x6x6)
-M.CollectPadSize = Vector3.new(12, 0.4, 8) -- step-on collect pad in front of each station
-M.CollectPadOffsetZ = 9.5 -- pad centre distance in front of the bin (toward the factory)
-M.RecipeTerminalPos = Vector3.new(-24, 0, -6)
-M.AssemblerPos = Vector3.new(-10, 0, -6)
-M.ScannerPos = Vector3.new(30, 0, 10)
-M.ShippingPos = Vector3.new(10, 0, 24)
-M.SpawnPos = Vector3.new(-18, 0.5, 22)
+M.CollectPadSize = Vector3.new(12, 0.4, 12) -- square pads -- step-on collect pad in front of each station
+M.CollectPadOffsetZ = 11 -- pad centre distance in front of the bin (toward the factory)
+M.RecipeTerminalPos = Vector3.new(-24, 0, 2)
+M.AssemblerPos = Vector3.new(-10, 0, 2)
+M.ScannerPos = Vector3.new(30, 0, 14)
+M.ShippingPos = Vector3.new(10, 0, 26)
+M.SpawnPos = Vector3.new(-18, 0.5, 24)
 
 -- Conveyor waypoints (belt surface height 1.2). Segment 1 = points 1..3 (ends at scanner),
 -- segment 2 = points 3..5 (ends at shipping dock).
 M.ConveyorWaypoints = {
-	Vector3.new(-4.5, 1.2, -6),
-	Vector3.new(30, 1.2, -6),
-	Vector3.new(30, 1.2, 10),
-	Vector3.new(30, 1.2, 24),
-	Vector3.new(14, 1.2, 24),
+	Vector3.new(-4.5, 1.2, 2),
+	Vector3.new(30, 1.2, 2),
+	Vector3.new(30, 1.2, 14),
+	Vector3.new(30, 1.2, 26),
+	Vector3.new(14, 1.2, 26),
 }
 M.SegmentRanges = { { 1, 3 }, { 3, 5 } }
 

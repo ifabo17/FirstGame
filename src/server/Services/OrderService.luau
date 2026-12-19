@@ -57,7 +57,7 @@ local function generateOnce(player: Player): Types.OrderView?
 		return nil
 	end
 	shuffle(pool)
-	local kinds = if #pool >= 2 then rng:NextInteger(2, math.min(#pool, EconomyConfig.OrderMaxKinds)) else 1
+	local kinds = if #pool >= 2 then rng:NextInteger(1, math.min(#pool, EconomyConfig.OrderMaxKinds)) else 1
 	local items: { Types.OrderItem } = {}
 	local value, count = 0, 0
 	for i = 1, kinds do
@@ -275,7 +275,7 @@ function M.Ship(player: Player)
 	local mult = EconomyConfig.QualityMultiplier[rec.quality or "Standard"]
 	-- Quality bonus (replaces the old XP effect): Fine +25%, Perfect +50% of the creature's base value, paid on shipping.
 	local bonus = math.floor(def.baseValue * (mult - 1))
-	if bonus > 0 then
+	if bonus > 0 and EconomyConfig.QualityBonusEnabled then
 		EconomyService.AddCoins(player, bonus)
 		NotifyService.Send(player, "success", ("%s quality bonus: +%d coins"):format(rec.quality or "Standard", bonus))
 	end

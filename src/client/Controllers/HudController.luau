@@ -132,7 +132,7 @@ function M.Init(gui: ScreenGui)
 			t.TextWrapped = false
 			table.insert(invRows, row)
 		end
-		if (s.queue or 0) > 0 then
+		if false and (s.queue or 0) > 0 then
 			order += 1
 			local q = Ui.label(inv, "Queued", ("Queued: %d"):format(s.queue), UDim2.new(1, 0, 0, 20), UDim2.new(), 14)
 			q.LayoutOrder = order

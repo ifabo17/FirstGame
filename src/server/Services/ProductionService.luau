@@ -129,8 +129,12 @@ local function finishAssembly(player: Player, st: PlayerProd, now: number)
 		d.discovered[species] = { bestQuality = "Standard", firstAt = os.time() }
 		PlayerDataService.MarkDirty(player)
 		local bonus = def.baseValue * EconomyConfig.DiscoveryRewardMultiplier
-		EconomyService.AddCoins(player, bonus)
-		NotifyService.Send(player, "success", ("New recipe discovered: %s! +%d coins"):format(def.displayName, bonus))
+		if bonus > 0 then
+			EconomyService.AddCoins(player, bonus)
+			NotifyService.Send(player, "success", ("New recipe discovered: %s! +%d coins"):format(def.displayName, bonus))
+		else
+			NotifyService.Send(player, "success", "New recipe discovered: " .. def.displayName .. "!")
+		end
 	end
 	if a.remaining > 0 then -- batch: start the next one right away (materials were paid up front)
 		a.remaining -= 1

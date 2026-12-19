@@ -165,6 +165,7 @@ function M.Init(gui: ScreenGui)
 	qtyRow.BackgroundTransparency = 1
 	qtyRow.Size = UDim2.new(1, 0, 0, 52)
 	qtyRow.LayoutOrder = 6
+	qtyRow.Visible = false -- simplified in v31: one build per press (orders build in one tap)
 	qtyRow.Parent = panel
 	local ql = Instance.new("UIListLayout")
 	ql.FillDirection = Enum.FillDirection.Horizontal
@@ -279,7 +280,7 @@ function M.Init(gui: ScreenGui)
 				if known then
 					local def = CreatureDefinitions.get(r.creatureId)
 					text = ("%s  =  %dx %s + %dx %s"):format(def and def.displayName or r.creatureId, r.cost, MaterialDefinitions.Defs[r.a].displayName, r.cost, MaterialDefinitions.Defs[r.b].displayName)
-					if perfect[r.creatureId] then
+					if perfect[r.creatureId] and EconomyConfig.PerfectFirstBonusMultiplier > 0 then
 						text ..= "   [Perfect]"
 					end
 				else

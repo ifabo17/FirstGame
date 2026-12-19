@@ -62,7 +62,7 @@ function M.Start()
 		local d = PlayerDataService.Data(rec.owner)
 		local entry = d and d.discovered[rec.species]
 		if entry and (QUALITY_RANK[entry.bestQuality] or 0) < QUALITY_RANK[quality] then
-			if quality == "Perfect" then -- first Perfect of this creature: collection reward
+			if quality == "Perfect" and EconomyConfig.PerfectFirstBonusMultiplier > 0 then -- first Perfect of this creature: collection reward
 				local def = CreatureDefinitions.get(rec.species)
 				if def then
 					local bonus = def.baseValue * EconomyConfig.PerfectFirstBonusMultiplier

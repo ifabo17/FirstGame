@@ -30,9 +30,9 @@ end
 function M.buildReward(baseValue: number): number
 	return math.floor(baseValue * M.BuildReward.coinsFractionOfValue)
 end
-M.DiscoveryRewardMultiplier = 2 -- coins = this x baseValue, paid once when a creature is built for the first time
-M.PerfectFirstBonusMultiplier = 4 -- coins = this x baseValue, paid once per creature the first time a Perfect one is scanned
-M.OrderVarietyBonusPerExtraKind = 0.15 -- mixed orders pay +15% per extra creature type
+M.DiscoveryRewardMultiplier = 0 -- simplified in v31 (was 2) -- coins = this x baseValue, paid once when a creature is built for the first time
+M.PerfectFirstBonusMultiplier = 0 -- simplified in v31 (was 4) -- coins = this x baseValue, paid once per creature the first time a Perfect one is scanned
+M.OrderVarietyBonusPerExtraKind = 0 -- simplified in v31 (was 0.15) -- mixed orders pay +15% per extra creature type
 M.MaxBatch = 20 -- most creatures one Build press can queue
 
 -- Upgrade scaling (upgrades are bought later; used now for the 'potential' rate shown above the machines).
@@ -52,6 +52,7 @@ M.MaxCreaturesInFlight = 8 -- belt capacity (scanner + dock included); later an 
 M.ConveyorSpeed = 15 -- studs per second (original value; the CEO did not ask for a speed change)
 
 
+M.QualityBonusEnabled = false -- simplified in v31: scanner is visual only
 M.QualityMultiplier = { Standard = 1.0, Fine = 1.25, Perfect = 1.5 } :: { [string]: number }
 
 -- Quality control: automatic, no clicking (CEO 2026-12-19). The scanner takes ScanSeconds, then the
@@ -66,7 +67,7 @@ M.OrderSlots = 3
 M.OrderReplaceSeconds = 10
 M.FirstOrder = { species = "toastopod", qty = 1, coins = 30 }
 M.OrderMaxQty = 2 -- per creature type inside one mixed order
-M.OrderMaxKinds = 3 -- different creature types per order (when enough are unlocked)
+M.OrderMaxKinds = 1 -- different creature types per order (when enough are unlocked)
 M.OrderCoinMultiplier = 1.2 -- reward = qty * baseValue * this
 
 M.FirstUpgradeCost = 100

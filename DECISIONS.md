@@ -45,3 +45,6 @@ CEO chose "Hybrid: automate, keep decisions" (direction only; details below need
 - Player keeps the decisions: which recipe to build, order filling priorities, what to buy, collection goals (discovery, Perfect, variety bonus).
 - Active play still pays more (e.g. orders and Perfect/variety bonuses need choices; idle income is lower).
 - Conflict to resolve: auto-ship was reserved for a rebirth reward (CEO, earlier); v27 ships automatically. Awaiting CEO answer.
+
+## D-13 update 2026-12-19
+CEO approved "simplify, then test with friends": v31 cuts mixed orders and the bonus systems (config flags, reversible). Manual shipping stays; Auto-Shipper reserved for a rebirth.

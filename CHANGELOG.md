@@ -63,3 +63,5 @@
 - v29: auto-ship reverted at CEO request; manual shipping on the ship pad is back (Auto-Shipper reserved for a future rebirth).
 
 - v30: one-tap Build Order (tap an order in the Orders panel while standing on the recipe pad; queues every creature it still needs, mixed orders supported via an assembler job queue).
+
+- v31 (simplified loop, CEO-approved): single-creature orders; quality, Perfect, discovery and variety coin bonuses off via config flags; quantity row and Queued HUD hidden. Code kept so features can return later.

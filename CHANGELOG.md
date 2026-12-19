@@ -2,6 +2,8 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Economy: recipes cost 2+2 (Toastopod) / 3+3 (Gloopcake); start with 2+2; stations produce 1 per 4 s. Rate indicators float above each station and the assembler (current rate and best rate with upgrades).
+
 - Start with ONE recipe (Toastopod). New purchasable **Assembler Mk2** (100 coins) unlocks the Gloopcake recipe + Slime station; the recipe screen lists only unlocked recipes. Mk2 unlocks recipes only in M1 (parallel assembling comes later).
 - Assembler Mk2 is bought by standing on the locked Slime pad (same spot as the Slime collect pad); no separate machine. Floor deepened to 72x72 so the collector stations sit further from the conveyor.
 - Longer conveyor: scanner and shipping dock moved further out; spawn moved.

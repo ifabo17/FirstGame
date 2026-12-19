@@ -2,7 +2,7 @@
 -- HUD layout (phone-friendly; nothing sits in the top-left, where Roblox puts its own buttons and chat):
 --   top-center  : Coins pill with the tutorial tip underneath
 --   middle-right: Orders
---   bottom-center: Inventory (only materials you have unlocked)
+--   left-middle : Inventory stack (only materials you have unlocked)
 local Ui = require(script.Parent.Parent.Ui)
 local ClientState = require(script.Parent.Parent.ClientState)
 local CreatureDefinitions = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("CreatureDefinitions"))
@@ -88,30 +88,56 @@ function M.Init(gui: ScreenGui)
 	title.TextColor3 = Color3.fromRGB(180, 200, 255)
 	local orderRows: { TextLabel } = {}
 
-	-- ===== Inventory (bottom-center) =====
-	local inv = Ui.frame(gui, "Inventory", UDim2.fromOffset(0, 0), UDim2.new(0.5, 0, 1, -30), Vector2.new(0.5, 1), DARK, 0.2)
-	inv.AutomaticSize = Enum.AutomaticSize.XY
+	-- ===== Inventory (left-middle vertical stack: colour swatch + count/cap per material) =====
+	local inv = Ui.frame(gui, "Inventory", UDim2.fromOffset(120, 0), UDim2.new(0, 8, 0.5, 0), Vector2.new(0, 0.5), DARK, 0.2)
+	inv.AutomaticSize = Enum.AutomaticSize.Y
 	Ui.addScale(inv)
-	pad(inv, 6, 12)
-	local invLabel = Ui.label(inv, "Text", "", UDim2.fromOffset(0, 0), UDim2.new(), 17)
-	invLabel.AutomaticSize = Enum.AutomaticSize.XY
-	invLabel.TextWrapped = false
-	invLabel.TextXAlignment = Enum.TextXAlignment.Center
+	local il = Instance.new("UIListLayout")
+	il.Padding = UDim.new(0, 4)
+	il.SortOrder = Enum.SortOrder.LayoutOrder
+	il.Parent = inv
+	pad(inv, 6, 8)
+	local invRows: { Instance } = {}
 
 	ClientState.onChanged(function(s)
 		coins.Text = ("Coins: %d"):format(s.coins or 0)
 
 		local m = s.materials or {}
-		local parts = {}
+		for _, r in invRows do
+			r:Destroy()
+		end
+		table.clear(invRows)
+		local order = 0
 		for _, id in s.unlocked or {} do
 			local def = MaterialDefinitions.Defs[id :: any]
-			table.insert(parts, ("%s %d"):format(def and def.displayName or id, m[id] or 0))
+			order += 1
+			local row = Instance.new("Frame")
+			row.Name = "Mat_" .. id
+			row.BackgroundTransparency = 1
+			row.Size = UDim2.new(1, 0, 0, 24)
+			row.LayoutOrder = order
+			row.Parent = inv
+			local sw = Instance.new("Frame")
+			sw.Size = UDim2.fromOffset(16, 16)
+			sw.Position = UDim2.new(0, 0, 0.5, 0)
+			sw.AnchorPoint = Vector2.new(0, 0.5)
+			sw.BorderSizePixel = 0
+			sw.BackgroundColor3 = def and def.color or Color3.new(1, 1, 1)
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0, 4)
+			corner.Parent = sw
+			sw.Parent = row
+			local t = Ui.label(row, "Text", ("%s  %d/%d"):format(def and def.displayName or id, m[id] or 0, s.storageCap or 0), UDim2.new(1, -22, 1, 0), UDim2.fromOffset(22, 0), 16)
+			t.TextWrapped = false
+			table.insert(invRows, row)
 		end
-		local text = table.concat(parts, "    ") .. ("    (max %d)"):format(s.storageCap or 0)
 		if (s.queue or 0) > 0 then
-			text ..= ("\nBuilding: %d more queued"):format(s.queue)
+			order += 1
+			local q = Ui.label(inv, "Queued", ("Queued: %d"):format(s.queue), UDim2.new(1, 0, 0, 20), UDim2.new(), 14)
+			q.LayoutOrder = order
+			q.TextColor3 = YELLOW
+			table.insert(invRows, q)
 		end
-		invLabel.Text = text
 
 		objLabel.Text = s.objective or ""
 		obj.Visible = (s.objective or "") ~= ""

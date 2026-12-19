@@ -24,7 +24,7 @@ M.AssemblySeconds = 5
 M.MaxCreaturesInFlight = 4 -- belt + scanner + shipping dock; assembler blocks beyond this
 
 -- Conveyor
-M.ConveyorSpeed = 15 -- studs per second (path ~62 studs => ~4 s)
+M.ConveyorSpeed = 24 -- studs per second (path ~80 studs => ~3.3 s end to end; raised from 15 on CEO request)
 
 -- Levels: L2 at 60 XP, then x1.6 per level.
 M.XpForLevel2 = 60

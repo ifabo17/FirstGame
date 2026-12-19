@@ -60,7 +60,8 @@ M.Qc = {
 M.OrderSlots = 3
 M.OrderReplaceSeconds = 10
 M.FirstOrder = { species = "toastopod", qty = 1, coins = 30, xp = 20 }
-M.OrderMaxQty = 3
+M.OrderMaxQty = 2 -- per creature type inside one mixed order
+M.OrderMaxKinds = 3 -- different creature types per order (when enough are unlocked)
 M.OrderCoinMultiplier = 1.2 -- reward = qty * baseValue * this
 M.OrderXpPerCreature = 20
 

@@ -27,11 +27,16 @@ export type RecipeDef = {
 	cost: number, -- units of EACH material consumed
 }
 
-export type OrderView = {
-	id: number,
+export type OrderItem = {
 	species: string,
 	qty: number,
 	filled: number,
+}
+
+-- A mixed order: several different creatures, one combined reward.
+export type OrderView = {
+	id: number,
+	items: { OrderItem },
 	coins: number,
 	xp: number,
 }

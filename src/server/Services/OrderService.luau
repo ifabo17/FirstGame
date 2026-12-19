@@ -23,6 +23,14 @@ local rng = Random.new()
 
 local M = {}
 
+local function shuffle(list: { string })
+	for i = #list, 2, -1 do
+		local j = rng:NextInteger(1, i)
+		list[i], list[j] = list[j], list[i]
+	end
+end
+
+-- Mixed orders: when 2+ creatures are unlocked, an order asks for 2..OrderMaxKinds DIFFERENT creatures.
 local function generate(player: Player): Types.OrderView?
 	local pool: { string } = {}
 	for _, id in CreatureDefinitions.Order do
@@ -33,14 +41,22 @@ local function generate(player: Player): Types.OrderView?
 	if #pool == 0 then
 		return nil
 	end
-	local species = pool[rng:NextInteger(1, #pool)]
-	local def = CreatureDefinitions.Defs[species]
-	local qty = rng:NextInteger(1, EconomyConfig.OrderMaxQty)
+	shuffle(pool)
+	local kinds = if #pool >= 2 then rng:NextInteger(2, math.min(#pool, EconomyConfig.OrderMaxKinds)) else 1
+	local items: { Types.OrderItem } = {}
+	local value, count = 0, 0
+	for i = 1, kinds do
+		local def = CreatureDefinitions.Defs[pool[i]]
+		local qty = rng:NextInteger(1, EconomyConfig.OrderMaxQty)
+		table.insert(items, { species = pool[i], qty = qty, filled = 0 })
+		value += qty * def.baseValue
+		count += qty
+	end
 	nextId[player] += 1
 	return {
-		id = nextId[player], species = species, qty = qty, filled = 0,
-		coins = math.floor(qty * def.baseValue * EconomyConfig.OrderCoinMultiplier),
-		xp = qty * EconomyConfig.OrderXpPerCreature,
+		id = nextId[player], items = items,
+		coins = math.floor(value * EconomyConfig.OrderCoinMultiplier),
+		xp = count * EconomyConfig.OrderXpPerCreature,
 	}
 end
 
@@ -74,7 +90,7 @@ function M.PlayerReady(player: Player)
 		if i == 1 then
 			local f = EconomyConfig.FirstOrder
 			nextId[player] += 1
-			order = { id = nextId[player], species = f.species, qty = f.qty, filled = 0, coins = f.coins, xp = f.xp }
+			order = { id = nextId[player], items = { { species = f.species, qty = f.qty, filled = 0 } }, coins = f.coins, xp = f.xp }
 		else
 			order = generate(player)
 		end
@@ -101,14 +117,18 @@ function M.Tick(now: number)
 	end
 end
 
-local function findOrder(player: Player, species: string): Slot?
+local function findOrder(player: Player, species: string): (Slot?, Types.OrderItem?)
 	for _, s in slots[player] or {} do
 		local o = s.order
-		if o and o.species == species and o.filled < o.qty then
-			return s
+		if o then
+			for _, item in o.items do
+				if item.species == species and item.filled < item.qty then
+					return s, item
+				end
+			end
 		end
 	end
-	return nil
+	return nil, nil
 end
 
 function M.Ship(player: Player)
@@ -125,7 +145,7 @@ function M.Ship(player: Player)
 		NotifyService.Send(player, "info", "Nothing to ship yet.")
 		return
 	end
-	local slot = findOrder(player, rec.species)
+	local slot, item = findOrder(player, rec.species)
 	if not slot and not InventoryService.CanStoreCreature(player) then
 		NotifyService.Send(player, "error", "Creature storage is full.")
 		return
@@ -138,16 +158,25 @@ function M.Ship(player: Player)
 	-- ASSUMPTION (flagged): per-ship XP = base * tier * quality multiplier.
 	EconomyService.AddXP(player, math.floor(EconomyConfig.XpPerShipBase * def.tier * mult))
 	local order = slot and slot.order
-	if slot and order then
-		order.filled += 1
-		if order.filled >= order.qty then
+	if slot and order and item then
+		item.filled += 1
+		local done = true
+		local progress, total = 0, 0
+		for _, it in order.items do
+			progress += it.filled
+			total += it.qty
+			if it.filled < it.qty then
+				done = false
+			end
+		end
+		if done then
 			EconomyService.AddCoins(player, order.coins)
 			EconomyService.AddXP(player, order.xp)
 			NotifyService.Send(player, "success", ("Order complete! +%d coins, +%d XP"):format(order.coins, order.xp))
 			slot.order = nil
 			slot.refillAt = workspace:GetServerTimeNow() + EconomyConfig.OrderReplaceSeconds
 		else
-			NotifyService.Send(player, "success", ("Shipped %s (%d/%d)"):format(def.displayName, order.filled, order.qty))
+			NotifyService.Send(player, "success", ("Shipped %s (order %d/%d)"):format(def.displayName, progress, total))
 		end
 	else
 		InventoryService.AddCreature(player, rec.species)

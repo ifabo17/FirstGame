@@ -77,7 +77,7 @@ When a creature reaches the scanner, a needle sweeps across a bar with a wide gr
 
 ## 7. Orders, shipping, display
 
-- **Order board** (in each factory, at the shipping terminal): 3 active orders, each "N × Creature → coins + XP". Orders only request creatures whose recipes you have unlocked. A completed order is replaced after 10 s.
+- **Order board** (in each factory, at the shipping terminal): 3 active orders. Orders are **mixed** (CEO 2026-12-19): when 2+ creatures are unlocked, one order asks for 2–3 different creatures (1–2 of each) with one combined coin + XP reward; with only Toastopod unlocked it is Toastopod only. Orders only request creatures whose recipes you have unlocked. A completed order is replaced after 10 s.
 - **First order is fixed:** 1 × Toastopod → 30 coins, 20 XP.
 - A shipped creature fills the matching order. If none matches it goes to **creature storage** (cap 20), where it can later fill an order, be placed on display, or be bulk-sold at 60% value.
 - **Display platform:** 6 pedestals per factory; choose any owned creature. Display is cosmetic.

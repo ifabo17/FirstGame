@@ -79,9 +79,9 @@ local function buildDispenser(plot: Model)
 		mk(m, "Base_" .. bin.material, bs, CFrame.new(bin.pos + Vector3.new(0, bs.Y / 2, 0)), GRAY)
 		local binPart = mk(m, "Bin_" .. bin.material, Vector3.new(9, 6, 6), CFrame.new(bin.pos + Vector3.new(0, bs.Y + 3, 0)), def.color, Enum.Material.SmoothPlastic)
 		-- Production-rate indicator: current rate and the best rate reachable with all speed upgrades.
-		local now = 1 / EconomyConfig.dispenserInterval(0)
-		local best = 1 / EconomyConfig.dispenserInterval(EconomyConfig.DispenserSpeedMaxLevel)
-		infoSign(binPart, "RateSign", 6, ("%s\n+%.2f/s   (max %.2f/s)"):format(string.upper(def.displayName), now, best), Color3.fromRGB(255, 255, 255))
+		local now = 60 / EconomyConfig.dispenserInterval(0)
+		local best = 60 / EconomyConfig.dispenserInterval(EconomyConfig.DispenserSpeedMaxLevel)
+		infoSign(binPart, "RateSign", 6, ("%s\n%.0f / min   (max %.0f / min)"):format(string.upper(def.displayName), now, best), Color3.fromRGB(255, 255, 255))
 		-- Step-on pad: glows in the material colour; the server collects while the owner stands on it.
 		local pad = mk(m, "CollectPad", FactoryLayout.CollectPadSize, CFrame.new(bin.pos + Vector3.new(0, 0.2, FactoryLayout.CollectPadOffsetZ)), def.color, Enum.Material.Neon)
 		pad.CanCollide = false
@@ -133,9 +133,9 @@ local function buildAssembler(plot: Model)
 	-- Outlet slot toward the conveyor start.
 	mk(m, "Outlet", Vector3.new(2, 1, 3), CFrame.new(FactoryLayout.ConveyorWaypoints[1] + Vector3.new(0, -0.7, 0)), DARK)
 	local sign = m:FindFirstChild("Base") :: BasePart
-	local secNow = EconomyConfig.assemblySeconds(0)
-	local secBest = EconomyConfig.assemblySeconds(EconomyConfig.AssemblerSpeedMaxLevel)
-	infoSign(sign, "RateSign", 14, ("ASSEMBLER\n1 creature / %.1fs   (best %.1fs)"):format(secNow, secBest), Color3.fromRGB(255, 212, 71))
+	local perMinNow = 60 / EconomyConfig.assemblySeconds(0)
+	local perMinBest = 60 / EconomyConfig.assemblySeconds(EconomyConfig.AssemblerSpeedMaxLevel)
+	infoSign(sign, "RateSign", 14, ("ASSEMBLER\n%.0f creatures / min   (max %.0f / min)"):format(perMinNow, perMinBest), Color3.fromRGB(255, 212, 71))
 	lamp(m, pos + Vector3.new(0, 10, 0))
 	m.Parent = plot
 end

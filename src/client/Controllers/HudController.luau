@@ -81,15 +81,20 @@ function M.Init(gui: ScreenGui)
 		mats.Text = ("Snack %d  Scrap %d  Slime %d  (max %d)\nDispenser: %d / %d / %d"):format(
 			m.snack or 0, m.scrap or 0, m.slime or 0, s.storageCap or 0, d.snack or 0, d.scrap or 0, d.slime or 0)
 		objLabel.Text = s.objective or ""
+		obj.Visible = (s.objective or "") ~= ""
 		skip.Visible = not s.tutorialDone and s.isOwner == true
 		for _, r in orderRows do
 			r:Destroy()
 		end
 		table.clear(orderRows)
 		for i, o in s.orders or {} do
-			local def = CreatureDefinitions.get(o.species)
-			local row = Ui.label(orders, "Order" .. i, ("%d x %s  %d/%d\n%d coins, %d XP"):format(
-				o.qty, def and def.displayName or o.species, o.filled, o.qty, o.coins, o.xp), UDim2.new(1, 0, 0, 38), UDim2.new(), 15)
+			local parts = {}
+			for _, it in o.items do
+				local def = CreatureDefinitions.get(it.species)
+				table.insert(parts, ("%s %d/%d"):format(def and def.displayName or it.species, it.filled, it.qty))
+			end
+			local row = Ui.label(orders, "Order" .. i, ("%s\n+%d coins, +%d XP"):format(table.concat(parts, "  ·  "), o.coins, o.xp), UDim2.new(1, 0, 0, 0), UDim2.new(), 15)
+			row.AutomaticSize = Enum.AutomaticSize.Y
 			row.LayoutOrder = i
 			table.insert(orderRows, row)
 		end

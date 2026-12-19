@@ -15,7 +15,7 @@ local STEP_TEXT = {
 	"Open the recipe terminal, pick Snack + Scrap, press Build.",
 	"Your Toastopod is being built...",
 	"Tap in the green when the scanner starts!",
-	"Ship it at the shipping terminal.",
+	"Ship it at the shipping terminal. Filling orders earns coins and XP!",
 	("Save %d coins, then stand on the golden Slime pad to buy Assembler Mk2!"):format(EconomyConfig.Machines.assembler2.cost),
 }
 local DONE_STEP = #STEP_TEXT + 1
@@ -39,8 +39,13 @@ function M.Init()
 			snap.objective = "You are visiting a factory. Machines belong to its owner."
 		elseif STEP_TEXT[step] and (not d.tutorialDone or step == #STEP_TEXT) then
 			snap.objective = STEP_TEXT[step]
+			-- The last tip disappears once it has been followed (Assembler Mk2 bought).
+			local m: any = d.machines
+			if step == #STEP_TEXT and type(m) == "table" and m.assembler2 == true then
+				snap.objective = ""
+			end
 		else
-			snap.objective = "Fill orders to earn coins and XP."
+			snap.objective = "" -- tutorial finished: no permanent message
 		end
 	end)
 end

@@ -34,7 +34,7 @@ end
 function M.assemblySeconds(level: number): number
 	return M.AssemblySeconds * M.AssemblerSpeedFactor ^ level
 end
-M.MaxCreaturesInFlight = 4 -- belt + scanner + shipping dock; assembler blocks beyond this
+M.MaxCreaturesInFlight = 8 -- belt capacity (scanner + dock included); later an upgrade raises it. Assembler blocks beyond this
 
 -- Conveyor
 M.ConveyorSpeed = 15 -- studs per second (original value; the CEO did not ask for a speed change)

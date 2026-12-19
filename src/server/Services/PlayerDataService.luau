@@ -29,8 +29,6 @@ local function defaultData(): { [string]: any }
 	return {
 		schemaVersion = SCHEMA_VERSION,
 		coins = EconomyConfig.StartingCoins,
-		xp = 0,
-		level = 1,
 		materials = table.clone(EconomyConfig.StartingMaterials),
 		creatures = {},
 		discovered = {},

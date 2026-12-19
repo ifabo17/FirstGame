@@ -1,6 +1,6 @@
 --!strict
 -- HUD layout (phone-friendly; nothing sits in the top-left, where Roblox puts its own buttons and chat):
---   top-center  : Coins pill + Level/XP pill, objective tip and Skip button underneath
+--   top-center  : Coins pill with the tutorial tip underneath
 --   middle-right: Orders
 --   bottom-center: Inventory (only materials you have unlocked)
 local Ui = require(script.Parent.Parent.Ui)
@@ -57,18 +57,12 @@ function M.Init(gui: ScreenGui)
 	barLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	barLayout.Parent = bar
 
-	local coinsPill = Ui.frame(bar, "Coins", UDim2.fromOffset(150, 44), UDim2.new(), Vector2.zero, DARK, 0.15)
+	local coinsPill = Ui.frame(bar, "Coins", UDim2.fromOffset(170, 44), UDim2.new(), Vector2.zero, DARK, 0.15)
 	coinsPill.LayoutOrder = 1
 	local coins = Ui.label(coinsPill, "Text", "Coins: 0", UDim2.fromScale(1, 1), UDim2.new(), 22)
 	coins.TextColor3 = YELLOW
 	coins.TextXAlignment = Enum.TextXAlignment.Center
 
-	local levelPill = Ui.frame(bar, "Level", UDim2.fromOffset(210, 44), UDim2.new(), Vector2.zero, DARK, 0.15)
-	levelPill.LayoutOrder = 2
-	local level = Ui.label(levelPill, "Text", "Level 1", UDim2.new(1, 0, 0, 24), UDim2.fromOffset(0, 3), 16)
-	level.TextXAlignment = Enum.TextXAlignment.Center
-	local xpBack = Ui.frame(levelPill, "XpBack", UDim2.new(1, -20, 0, 8), UDim2.new(0, 10, 1, -13), Vector2.zero, Color3.fromRGB(70, 75, 90))
-	local xpFill = Ui.frame(xpBack, "Fill", UDim2.fromScale(0, 1), UDim2.new(), Vector2.zero, Color3.fromHex("#72E56C"))
 
 	local obj = Ui.frame(top, "Objective", UDim2.fromOffset(360, 0), UDim2.new(), Vector2.zero, DARK, 0.2)
 	obj.AutomaticSize = Enum.AutomaticSize.Y
@@ -106,8 +100,6 @@ function M.Init(gui: ScreenGui)
 
 	ClientState.onChanged(function(s)
 		coins.Text = ("Coins: %d"):format(s.coins or 0)
-		level.Text = ("Level %d    XP %d/%d"):format(s.level or 1, s.xp or 0, s.xpForNext or 1)
-		xpFill.Size = UDim2.fromScale(math.clamp((s.xp or 0) / math.max(1, s.xpForNext or 1), 0, 1), 1)
 
 		local m = s.materials or {}
 		local parts = {}
@@ -133,7 +125,7 @@ function M.Init(gui: ScreenGui)
 				local def = CreatureDefinitions.get(it.species)
 				table.insert(parts2, ("%s %d/%d"):format(def and def.displayName or it.species, it.filled, it.qty))
 			end
-			local row = Ui.label(orders, "Order" .. i, ("%s\n+%d coins, +%d XP"):format(table.concat(parts2, "  ·  "), o.coins, o.xp), UDim2.new(1, 0, 0, 0), UDim2.new(), 15)
+			local row = Ui.label(orders, "Order" .. i, ("%s\n+%d coins"):format(table.concat(parts2, "  ·  "), o.coins), UDim2.new(1, 0, 0, 0), UDim2.new(), 15)
 			row.AutomaticSize = Enum.AutomaticSize.Y
 			row.LayoutOrder = i
 			table.insert(orderRows, row)

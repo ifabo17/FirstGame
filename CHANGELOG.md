@@ -2,6 +2,8 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- **XP and levels removed** (HUD pill, rewards, data fields, level-up). Unlocks are machine/coin based only. Order rewards and build rewards are coins only. Quality now pays a coin bonus on shipping (Fine +25%, Perfect +50% of the creature's value) so the scanner still matters.
+
 - Each finished build shows a toast with its reward; the recipe menu shows build reward (per build and for the batch) and order value for discovered recipes.
 - Fix: the 'storage full' announcement on collector pads now only appears the moment you step on a pad that cannot collect anything, never a moment after you collected.
 

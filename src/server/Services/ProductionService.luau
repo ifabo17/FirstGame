@@ -119,10 +119,9 @@ local function finishAssembly(player: Player, st: PlayerProd, now: number)
 	local d = PlayerDataService.Data(player)
 	local def = CreatureDefinitions.get(species)
 	if def then -- base reward for every finished build (builds are ~5 s apart, so one toast each is fine)
-		local coins, xp = EconomyConfig.buildReward(def.baseValue, def.tier)
+		local coins = EconomyConfig.buildReward(def.baseValue)
 		EconomyService.AddCoins(player, coins)
-		EconomyService.AddXP(player, xp)
-		NotifyService.Send(player, "success", ("%s built! +%d coins, +%d XP"):format(def.displayName, coins, xp))
+		NotifyService.Send(player, "success", ("%s built! +%d coins"):format(def.displayName, coins))
 	end
 	if d and def and not d.discovered[species] then
 		d.discovered[species] = { bestQuality = "Standard", firstAt = os.time() }

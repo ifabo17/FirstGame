@@ -9,13 +9,11 @@ export type MaterialDef = {
 	id: MaterialId,
 	displayName: string,
 	color: Color3,
-	unlockLevel: number,
 }
 
 export type CreatureDef = {
 	id: string,
 	displayName: string,
-	unlockLevel: number,
 	baseValue: number,
 	tier: number,
 }
@@ -38,14 +36,10 @@ export type OrderView = {
 	id: number,
 	items: { OrderItem },
 	coins: number,
-	xp: number,
 }
 
 export type StateSnapshot = {
 	coins: number,
-	xp: number,
-	level: number,
-	xpForNext: number,
 	materials: { [string]: number },
 	storageCap: number,
 	unlocked: { string },

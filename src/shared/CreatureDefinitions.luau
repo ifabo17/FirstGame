@@ -3,8 +3,8 @@
 local Types = require(script.Parent.Types)
 
 local Defs: { [string]: Types.CreatureDef } = {
-	toastopod = { id = "toastopod", displayName = "Toastopod", unlockLevel = 1, baseValue = 25, tier = 1 },
-	gloopcake = { id = "gloopcake", displayName = "Gloopcake", unlockLevel = 2, baseValue = 35, tier = 1 },
+	toastopod = { id = "toastopod", displayName = "Toastopod", baseValue = 25, tier = 1 },
+	gloopcake = { id = "gloopcake", displayName = "Gloopcake", baseValue = 35, tier = 1 },
 }
 
 local M = {}

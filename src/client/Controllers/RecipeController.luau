@@ -346,13 +346,10 @@ function M.Init(gui: ScreenGui)
 		qtyLabel.Text = "x" .. qty
 		if statusRecipe then
 			local def = CreatureDefinitions.get(statusRecipe.creatureId)
-			local coins, xp = 0, 0
-			if def then
-				coins, xp = EconomyConfig.buildReward(def.baseValue, def.tier)
-			end
+			local coins = if def then EconomyConfig.buildReward(def.baseValue) else 0
 			local orderValue = if def then math.floor(def.baseValue * EconomyConfig.OrderCoinMultiplier) else 0
-			status.Text = ("Costs %dx of each material\nBuild reward: +%d coins, +%d XP each (x%d = +%d coins, +%d XP)\nSold in an order: ~%d coins each"):format(
-				statusRecipe.cost, coins, xp, qty, coins * qty, xp * qty, orderValue)
+			status.Text = ("Costs %dx of each material\nBuild reward: +%d coins each (x%d = +%d coins)\nSold in an order: ~%d coins each"):format(
+				statusRecipe.cost, coins, qty, coins * qty, orderValue)
 		end
 		minus.BackgroundTransparency = if qty > 1 then 0 else 0.6
 		plusBtn.BackgroundTransparency = if qty < maxN then 0 else 0.6

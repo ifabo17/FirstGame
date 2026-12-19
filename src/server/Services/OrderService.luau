@@ -58,7 +58,6 @@ local function generate(player: Player): Types.OrderView?
 	return {
 		id = nextId[player], items = items,
 		coins = math.floor(value * EconomyConfig.OrderCoinMultiplier),
-		xp = count * EconomyConfig.OrderXpPerCreature,
 	}
 end
 
@@ -86,7 +85,7 @@ function M.PlayerReady(player: Player)
 		if i == 1 then
 			local f = EconomyConfig.FirstOrder
 			nextId[player] += 1
-			order = { id = nextId[player], items = { { species = f.species, qty = f.qty, filled = 0 } }, coins = f.coins, xp = f.xp }
+			order = { id = nextId[player], items = { { species = f.species, qty = f.qty, filled = 0 } }, coins = f.coins }
 		else
 			order = generate(player)
 		end
@@ -160,8 +159,12 @@ function M.Ship(player: Player)
 	end
 	local def = CreatureDefinitions.Defs[rec.species]
 	local mult = EconomyConfig.QualityMultiplier[rec.quality or "Standard"]
-	-- ASSUMPTION (flagged): per-ship XP = base * tier * quality multiplier.
-	EconomyService.AddXP(player, math.floor(EconomyConfig.XpPerShipBase * def.tier * mult))
+	-- Quality bonus (replaces the old XP effect): Fine +25%, Perfect +50% of the creature's base value, paid on shipping.
+	local bonus = math.floor(def.baseValue * (mult - 1))
+	if bonus > 0 then
+		EconomyService.AddCoins(player, bonus)
+		NotifyService.Send(player, "success", ("%s quality bonus: +%d coins"):format(rec.quality or "Standard", bonus))
+	end
 	local order = slot and slot.order
 	if slot and order and item then
 		item.filled += 1
@@ -176,8 +179,7 @@ function M.Ship(player: Player)
 		end
 		if done then
 			EconomyService.AddCoins(player, order.coins)
-			EconomyService.AddXP(player, order.xp)
-			NotifyService.Send(player, "success", ("Order complete! +%d coins, +%d XP"):format(order.coins, order.xp))
+			NotifyService.Send(player, "success", ("Order complete! +%d coins"):format(order.coins))
 			slot.order = nil
 			slot.refillAt = workspace:GetServerTimeNow() + EconomyConfig.OrderReplaceSeconds
 		else

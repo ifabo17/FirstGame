@@ -54,6 +54,15 @@ M.OrderXpPerCreature = 20
 
 M.FirstUpgradeCost = 100
 
+-- Purchasable machines (CEO 2026-12-19): the start has ONE recipe (Toastopod). Buying Assembler Mk2
+-- unlocks the next recipe and its extra material. In M1 the Mk2 unlocks recipes only; running two
+-- assemblers in parallel is a later step.
+M.Machines = {
+	assembler2 = { name = "Assembler Mk2", cost = 100 },
+} :: { [string]: { name: string, cost: number } }
+M.MaterialMachine = { slime = "assembler2" } :: { [string]: string } -- material id -> machine required
+M.CreatureMachine = { gloopcake = "assembler2" } :: { [string]: string } -- creature id -> machine required
+
 -- Autosave
 M.AutosaveSeconds = 120
 

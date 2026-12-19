@@ -18,18 +18,19 @@ M.CollectPadSize = Vector3.new(12, 0.4, 8) -- step-on collect pad in front of ea
 M.CollectPadOffsetZ = 9.5 -- pad centre distance in front of the bin (toward the factory)
 M.RecipeTerminalPos = Vector3.new(-24, 0, -6)
 M.AssemblerPos = Vector3.new(-10, 0, -6)
-M.ScannerPos = Vector3.new(22, 0, 8)
-M.ShippingPos = Vector3.new(4, 0, 18)
-M.SpawnPos = Vector3.new(0, 0.5, 22)
+M.ScannerPos = Vector3.new(30, 0, 10)
+M.ShippingPos = Vector3.new(10, 0, 24)
+M.Assembler2Pos = Vector3.new(-10, 0, 10) -- purchasable second machine
+M.SpawnPos = Vector3.new(-18, 0.5, 22)
 
 -- Conveyor waypoints (belt surface height 1.2). Segment 1 = points 1..3 (ends at scanner),
 -- segment 2 = points 3..5 (ends at shipping dock).
 M.ConveyorWaypoints = {
 	Vector3.new(-4.5, 1.2, -6),
-	Vector3.new(22, 1.2, -6),
-	Vector3.new(22, 1.2, 8),
-	Vector3.new(22, 1.2, 18),
-	Vector3.new(8, 1.2, 18),
+	Vector3.new(30, 1.2, -6),
+	Vector3.new(30, 1.2, 10),
+	Vector3.new(30, 1.2, 24),
+	Vector3.new(14, 1.2, 24),
 }
 M.SegmentRanges = { { 1, 3 }, { 3, 5 } }
 

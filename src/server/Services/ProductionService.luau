@@ -132,6 +132,13 @@ local function tick(now: number)
 	if owner and st then
 		local interval = EconomyConfig.DispenserIntervalSeconds
 		local changed = false
+		for _, id in EconomyService.UnlockedMaterials(owner) do -- a machine purchase can unlock a new material
+			if st.stock[id] == nil then
+				st.stock[id] = EconomyConfig.DispenserPrefill
+				st.nextAt[id] = now + interval
+				changed = true
+			end
+		end
 		for id, nextAt in st.nextAt do
 			local n = st.stock[id]
 			if n >= dispenserCap(owner) then

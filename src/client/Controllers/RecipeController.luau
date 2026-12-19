@@ -222,29 +222,34 @@ function M.Init(gui: ScreenGui)
 		end
 	end
 
-	local function refreshBook(discovered: { [string]: boolean })
+	local function refreshBook(discovered: { [string]: boolean }, unlockedCreatures: { [string]: boolean })
 		for _, c in book:GetChildren() do
 			if c:IsA("GuiObject") then
 				c:Destroy()
 			end
 		end
-		local found, total = 0, #RecipeDefinitions.Recipes
-		for i, r in RecipeDefinitions.Recipes do
-			local known = discovered[r.creatureId] == true
-			if known then
-				found += 1
+		-- Only recipes whose machine you own are listed (until you buy Assembler Mk2 you see just one).
+		local found, total, order = 0, 0, 0
+		for _, r in RecipeDefinitions.Recipes do
+			if unlockedCreatures[r.creatureId] then
+				total += 1
+				order += 1
+				local known = discovered[r.creatureId] == true
+				if known then
+					found += 1
+				end
+				local row = Ui.frame(book, "Row" .. order, UDim2.new(1, 0, 0, 30), UDim2.new(), Vector2.zero, NAVY_LIGHT, if known then 0.1 else 0.5)
+				row.LayoutOrder = order
+				local text: string
+				if known then
+					local def = CreatureDefinitions.get(r.creatureId)
+					text = ("%s  =  %s + %s"):format(def and def.displayName or r.creatureId, MaterialDefinitions.Defs[r.a].displayName, MaterialDefinitions.Defs[r.b].displayName)
+				else
+					text = "???  =  ? + ?"
+				end
+				local l = Ui.label(row, "Text", "  " .. text, UDim2.fromScale(1, 1), UDim2.new(), 16)
+				l.TextColor3 = if known then WHITE else MUTED
 			end
-			local row = Ui.frame(book, "Row" .. i, UDim2.new(1, 0, 0, 30), UDim2.new(), Vector2.zero, NAVY_LIGHT, if known then 0.1 else 0.5)
-			row.LayoutOrder = i
-			local text: string
-			if known then
-				local def = CreatureDefinitions.get(r.creatureId)
-				text = ("%s  =  %s + %s"):format(def and def.displayName or r.creatureId, MaterialDefinitions.Defs[r.a].displayName, MaterialDefinitions.Defs[r.b].displayName)
-			else
-				text = "???  =  ? + ?"
-			end
-			local l = Ui.label(row, "Text", "  " .. text, UDim2.fromScale(1, 1), UDim2.new(), 16)
-			l.TextColor3 = if known then WHITE else MUTED
 		end
 		bookTitle.Text = ("RECIPE BOOK   %d / %d discovered"):format(found, total)
 	end
@@ -276,7 +281,7 @@ function M.Init(gui: ScreenGui)
 		end
 		build.Active = #selected == 2
 		build.BackgroundTransparency = if #selected == 2 then 0 else 0.6
-		refreshBook(discovered)
+		refreshBook(discovered, s.unlockedCreatures or {})
 	end
 
 	local function rebuildTiles(unlocked: { string }, mats: { [string]: number })

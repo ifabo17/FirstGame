@@ -2,6 +2,9 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Start with ONE recipe (Toastopod). New purchasable **Assembler Mk2** (100 coins) unlocks the Gloopcake recipe + Slime station; the recipe screen lists only unlocked recipes. Mk2 unlocks recipes only in M1 (parallel assembling comes later).
+- Longer conveyor: scanner and shipping dock moved further out; spawn moved.
+
 - Recipe terminal redesign: material tiles, build card (A + B → result preview), recipe book. Undiscovered creatures show "???"; a reveal popup shows the creature the first time it is built.
 
 - Fix: client boot race (client scripts now nested in StarterPlayerScripts/Client); boot diagnostics banner.

@@ -13,6 +13,12 @@ local NotifyService = require(script.Parent.NotifyService)
 -- Materials the M1 prototype makes available at level 1 when the override flag is on.
 local M1_MATERIALS: { [string]: boolean } = { scrap = true, snack = true, slime = true }
 
+local function ownsMachine(player: Player, machineId: string): boolean
+	local d = PlayerDataService.Data(player)
+	local m: any = if d then d.machines else nil
+	return type(m) == "table" and m[machineId] == true
+end
+
 local M = {}
 
 function M.Init()
@@ -26,6 +32,14 @@ function M.Init()
 		snap.level = d.level
 		snap.xpForNext = EconomyConfig.xpForNextLevel(d.level)
 		snap.unlocked = M.UnlockedMaterials(player)
+		snap.machines = if d.machines then table.clone(d.machines) else {}
+		local uc: { [string]: boolean } = {}
+		for id in CreatureDefinitions.Defs do
+			if M.IsCreatureUnlocked(player, id) then
+				uc[id] = true
+			end
+		end
+		snap.unlockedCreatures = uc
 	end)
 end
 
@@ -37,6 +51,10 @@ end
 function M.IsMaterialUnlocked(player: Player, id: string): boolean
 	local def = (MaterialDefinitions.Defs :: any)[id]
 	if not def then
+		return false
+	end
+	local gate = EconomyConfig.MaterialMachine[id]
+	if gate and not ownsMachine(player, gate) then
 		return false
 	end
 	if EconomyConfig.M1_UNLOCK_ALL_PROTOTYPE and M1_MATERIALS[id] then
@@ -58,6 +76,10 @@ end
 function M.IsCreatureUnlocked(player: Player, speciesId: string): boolean
 	local def = CreatureDefinitions.get(speciesId)
 	if not def then
+		return false
+	end
+	local gate = EconomyConfig.CreatureMachine[speciesId]
+	if gate and not ownsMachine(player, gate) then
 		return false
 	end
 	if EconomyConfig.M1_UNLOCK_ALL_PROTOTYPE then

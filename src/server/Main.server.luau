@@ -33,6 +33,7 @@ local QualityService = require(Services.QualityService)
 local ConveyorService = require(Services.ConveyorService)
 local ProductionService = require(Services.ProductionService)
 local OrderService = require(Services.OrderService)
+local MachineService = require(Services.MachineService)
 local TutorialService = require(Services.TutorialService)
 local RateLimiter = require(Services.RateLimiter)
 
@@ -47,6 +48,7 @@ step("QualityService.Init", QualityService.Init)
 step("ConveyorService.Init", ConveyorService.Init)
 step("ProductionService.Init", ProductionService.Init)
 step("OrderService.Init", OrderService.Init)
+step("MachineService.Init", MachineService.Init)
 step("TutorialService.Init", TutorialService.Init)
 
 step("PlayerDataService.Start", PlayerDataService.Start)
@@ -54,6 +56,7 @@ step("QualityService.Start", QualityService.Start)
 step("ConveyorService.Start", ConveyorService.Start)
 step("ProductionService.Start", ProductionService.Start)
 step("OrderService.Start", OrderService.Start)
+step("MachineService.Start", MachineService.Start)
 step("TutorialService.Start", TutorialService.Start)
 
 -- Tickers run inside the single central production tick.

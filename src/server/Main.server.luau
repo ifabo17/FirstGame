@@ -63,6 +63,7 @@ step("TutorialService.Start", TutorialService.Start)
 ProductionService.AddTicker(ConveyorService.Tick)
 ProductionService.AddTicker(QualityService.Tick)
 ProductionService.AddTicker(OrderService.Tick)
+ProductionService.AddTicker(MachineService.Tick)
 
 local ready: { [Player]: boolean } = {}
 

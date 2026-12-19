@@ -110,38 +110,6 @@ local function buildAssembler(plot: Model)
 	m.Parent = plot
 end
 
-local function buildAssembler2(plot: Model)
-	local m = Instance.new("Model")
-	m.Name = "Assembler2"
-	local pos = FactoryLayout.Assembler2Pos
-	local base = mk(m, "Base", Vector3.new(10, 1, 10), CFrame.new(pos + Vector3.new(0, 0.5, 0)), DARK)
-	local glass = mk(m, "Glass", Vector3.new(8, 8, 8), CFrame.new(pos + Vector3.new(0, 5, 0)), Color3.fromRGB(110, 115, 125), Enum.Material.Glass)
-	glass.Transparency = 0.35
-	glass.CanCollide = false
-	local armA = mk(m, "ArmA", Vector3.new(0.8, 5, 0.8), CFrame.new(pos + Vector3.new(-2, 4, 0)), Color3.fromRGB(90, 90, 95))
-	local armB = mk(m, "ArmB", Vector3.new(0.8, 5, 0.8), CFrame.new(pos + Vector3.new(2, 4, 0)), Color3.fromRGB(90, 90, 95))
-	armA.CanCollide = false
-	armB.CanCollide = false
-	lamp(m, pos + Vector3.new(0, 10, 0))
-	local bb = Instance.new("BillboardGui")
-	bb.Name = "Sign"
-	bb.Size = UDim2.fromOffset(260, 60)
-	bb.StudsOffset = Vector3.new(0, 13, 0)
-	bb.AlwaysOnTop = true
-	bb.Parent = base
-	local t = Instance.new("TextLabel")
-	t.Name = "Text"
-	t.Size = UDim2.fromScale(1, 1)
-	t.BackgroundTransparency = 1
-	t.Font = Enum.Font.GothamBold
-	t.TextScaled = true
-	t.TextColor3 = Color3.new(1, 1, 1)
-	t.TextStrokeTransparency = 0.3
-	t.Parent = bb
-	prompt(base, "BuyPrompt", "Buy", "Assembler Mk2")
-	m.Parent = plot
-end
-
 local function buildConveyor(plot: Model)
 	local m = Instance.new("Model")
 	m.Name = "Conveyor"
@@ -214,7 +182,6 @@ function M.Build(): Model
 	buildDispenser(plot)
 	buildTerminal(plot)
 	buildAssembler(plot)
-	buildAssembler2(plot)
 	buildConveyor(plot)
 	buildScanner(plot)
 	buildShipping(plot)

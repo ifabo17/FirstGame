@@ -16,7 +16,7 @@ local STEP_TEXT = {
 	"Your Toastopod is being built...",
 	"Tap in the green when the scanner starts!",
 	"Ship it at the shipping terminal.",
-	("Save %d coins and buy Assembler Mk2 to unlock the next recipe!"):format(EconomyConfig.Machines.assembler2.cost),
+	("Save %d coins, then stand on the golden Slime pad to buy Assembler Mk2!"):format(EconomyConfig.Machines.assembler2.cost),
 }
 local DONE_STEP = #STEP_TEXT + 1
 local EVENT_STEP = { collected = 1, assembly = 2, spawned = 3, qc = 4, shipped = 5 }

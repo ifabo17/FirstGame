@@ -51,7 +51,7 @@ MVP recipes are two different materials. Five materials give 10 pairs; 6 are cre
 - A valid pair you have never made is **discovered** the first time it completes: big reveal + notification + recipe-book entry.
 - Undiscovered recipes appear in the book as `???` with a silhouette and a hint ("Something crunchy + something electric").
 - Reserved or same-material pairs are **rejected at the terminal before any materials are used** ("Unstable mix! Needs future research"). No material loss.
-- **Machine-gated recipes (CEO 2026-12-19):** the start has one recipe (Toastopod, Snack + Scrap). Buying **Assembler Mk2** (100 coins, first upgrade) unlocks recipe 2 (Gloopcake) and the Slime station. The recipe screen lists only recipes you have unlocked. Future machines unlock further recipes.
+- **Machine-gated recipes (CEO 2026-12-19):** the start has one recipe (Toastopod, Snack + Scrap). Buying **Assembler Mk2** (100 coins, first upgrade; bought by standing ~1 s on the locked golden Slime pad, no separate machine) unlocks recipe 2 (Gloopcake) and the Slime station. The recipe screen lists only recipes you have unlocked. Future machines unlock further recipes.
 - Recipes are data (`RecipeDefinitions`), so adding creatures later needs no code changes.
 
 ## 5. Creatures (MVP six)

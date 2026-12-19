@@ -1,17 +1,17 @@
 --!strict
--- Fixed machine positions (plot-local == world, single plot in M1). GAME_DESIGN §11. Floor 72 x 60.
+-- Fixed machine positions (plot-local == world, single plot in M1). GAME_DESIGN §11. Floor 72 x 72.
 -- Floor top is y = 0; plot center at the origin. Back wall (dispensers) at -Z, front door at +Z.
 local EconomyConfig = require(script.Parent.EconomyConfig)
 
 local M = {}
 
-M.FloorSize = Vector3.new(72, 1, 60) -- initial size; expansion upgrades proposed (DECISIONS D-08)
+M.FloorSize = Vector3.new(72, 1, 72) -- initial size; expansion upgrades proposed (DECISIONS D-08)
 M.PlotOrigin = Vector3.new(0, 0, 0)
 
 M.DispenserBins = {
-	{ material = "snack", pos = Vector3.new(-16, 0, -25.5) },
-	{ material = "scrap", pos = Vector3.new(0, 0, -25.5) },
-	{ material = "slime", pos = Vector3.new(16, 0, -25.5) },
+	{ material = "snack", pos = Vector3.new(-16, 0, -31.5) },
+	{ material = "scrap", pos = Vector3.new(0, 0, -31.5) },
+	{ material = "slime", pos = Vector3.new(16, 0, -31.5) },
 }
 M.DispenserBaseSize = Vector3.new(12, 10, 9) -- big stations (was 6x6x6)
 M.CollectPadSize = Vector3.new(12, 0.4, 8) -- step-on collect pad in front of each station
@@ -20,7 +20,6 @@ M.RecipeTerminalPos = Vector3.new(-24, 0, -6)
 M.AssemblerPos = Vector3.new(-10, 0, -6)
 M.ScannerPos = Vector3.new(30, 0, 10)
 M.ShippingPos = Vector3.new(10, 0, 24)
-M.Assembler2Pos = Vector3.new(-10, 0, 10) -- purchasable second machine
 M.SpawnPos = Vector3.new(-18, 0.5, 22)
 
 -- Conveyor waypoints (belt surface height 1.2). Segment 1 = points 1..3 (ends at scanner),

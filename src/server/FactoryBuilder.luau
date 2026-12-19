@@ -181,22 +181,6 @@ local function buildShipping(plot: Model)
 	local pos = FactoryLayout.ShippingPos
 	mk(m, "Body", Vector3.new(6, 4, 6), CFrame.new(pos + Vector3.new(0, 2, 0)), GRAY)
 	mk(m, "Panel", Vector3.new(4, 2, 0.4), CFrame.new(pos + Vector3.new(0, 3, 3.2)), Color3.fromRGB(80, 230, 120), Enum.Material.Neon)
-	-- Step-on pad: the server ships the creature waiting at the dock while the owner stands here.
-	local pad = mk(m, "ShipPad", Vector3.new(8, 0.4, 8), CFrame.new(pos + Vector3.new(0, 0.2, 8)), Color3.fromRGB(80, 230, 120), Enum.Material.Neon)
-	pad.CanCollide = false
-	local sg = Instance.new("SurfaceGui")
-	sg.Face = Enum.NormalId.Top
-	sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	sg.PixelsPerStud = 30
-	sg.Parent = pad
-	local lbl = Instance.new("TextLabel")
-	lbl.Size = UDim2.fromScale(1, 1)
-	lbl.BackgroundTransparency = 1
-	lbl.Text = "STEP HERE\nSHIP"
-	lbl.TextColor3 = Color3.fromRGB(20, 25, 35)
-	lbl.Font = Enum.Font.GothamBold
-	lbl.TextScaled = true
-	lbl.Parent = sg
 	lamp(m, pos + Vector3.new(0, 5.5, 0))
 	m.Parent = plot
 end

@@ -16,8 +16,6 @@ local TutorialService = require(script.Parent.TutorialService)
 
 type Slot = { order: Types.OrderView?, refillAt: number }
 
-local shipPad: BasePart? = nil
-local lastToast: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 local slots: { [Player]: { Slot } } = {}
 local nextId: { [Player]: number } = {}
@@ -103,7 +101,6 @@ function M.Init()
 end
 
 function M.Start()
-	shipPad = PlotService.GetPlot():FindFirstChild("ShipPad", true) :: BasePart?
 end
 
 function M.PlayerReady(player: Player)
@@ -129,17 +126,15 @@ function M.Leave(player: Player)
 	nextId[player] = nil
 end
 
--- Central tick: ship while the owner stands on the pad, and refill completed slots after the delay.
+-- Central tick: auto-ship docked creatures, and refill completed slots after the delay.
 function M.Tick(now: number)
+	-- Auto-ship: every creature that reaches the dock fills an order (or goes to storage / is sold).
 	local owner = PlotService.GetOwner()
-	local pad = shipPad
-	local char = owner and owner.Character
-	local root = char and char:FindFirstChild("HumanoidRootPart")
-	if owner and pad and root and root:IsA("BasePart") then
-		local rel = pad.CFrame:PointToObjectSpace(root.Position)
-		local half = pad.Size / 2
-		if math.abs(rel.X) <= half.X and math.abs(rel.Z) <= half.Z and math.abs(rel.Y) <= 8 then
-			M.Ship(owner)
+	if owner then
+		for _ = 1, 5 do
+			if not M.Ship(owner) then
+				break
+			end
 		end
 	end
 	for player, list in slots do
@@ -167,25 +162,19 @@ local function findOrder(player: Player, species: string): (Slot?, Types.OrderIt
 	return nil, nil
 end
 
--- Server-driven (the owner stands on the ship pad); no client request, so nothing to spoof.
-function M.Ship(player: Player)
+-- Server-driven auto-ship (no client request, so nothing to spoof). Returns true if one creature was shipped.
+function M.Ship(player: Player): boolean
 	if not PlotService.IsOwner(player) then
-		return
+		return false
 	end
 	local rec = ConveyorService.PeekDock(player)
 	if not rec then
-		return
+		return false
 	end
 	local slot, item = findOrder(player, rec.species)
-	if not slot and not InventoryService.CanStoreCreature(player) then
-		if os.clock() - (lastToast[player] or 0) > 4 then
-			lastToast[player] = os.clock()
-			NotifyService.Send(player, "error", "Creature storage is full.")
-		end
-		return
-	end
+	local sell = slot == nil and not InventoryService.CanStoreCreature(player)
 	if not ConveyorService.Consume(rec.id) then
-		return -- already consumed (duplicate request): no reward
+		return false -- already consumed: no reward
 	end
 	local def = CreatureDefinitions.Defs[rec.species]
 	local mult = EconomyConfig.QualityMultiplier[rec.quality or "Standard"]
@@ -215,12 +204,16 @@ function M.Ship(player: Player)
 		else
 			NotifyService.Send(player, "success", ("Shipped %s (order %d/%d)"):format(def.displayName, progress, total))
 		end
+	elseif sell then -- storage full and no matching order: sell it so the belt never clogs
+		EconomyService.AddCoins(player, def.baseValue)
+		NotifyService.Send(player, "info", ("%s sold for %d coins (storage full)."):format(def.displayName, def.baseValue))
 	else
 		InventoryService.AddCreature(player, rec.species)
 		NotifyService.Send(player, "info", def.displayName .. " moved to storage.")
 	end
 	TutorialService.Event(player, "shipped")
 	StateService.MarkDirty(player)
+	return true
 end
 
 return M

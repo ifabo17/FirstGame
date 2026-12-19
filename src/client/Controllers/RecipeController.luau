@@ -243,7 +243,7 @@ function M.Init(gui: ScreenGui)
 				local text: string
 				if known then
 					local def = CreatureDefinitions.get(r.creatureId)
-					text = ("%s  =  %s + %s"):format(def and def.displayName or r.creatureId, MaterialDefinitions.Defs[r.a].displayName, MaterialDefinitions.Defs[r.b].displayName)
+					text = ("%s  =  %dx %s + %dx %s"):format(def and def.displayName or r.creatureId, r.cost, MaterialDefinitions.Defs[r.a].displayName, r.cost, MaterialDefinitions.Defs[r.b].displayName)
 				else
 					text = "???  =  ? + ?"
 				end
@@ -272,7 +272,7 @@ function M.Init(gui: ScreenGui)
 		-- Never reveal an undiscovered creature (or whether the pair is valid): only show what was built before.
 		if recipe and discovered[recipe.creatureId] then
 			setResult(recipe.creatureId)
-			status.Text = "Ready to build!"
+			status.Text = ("Costs %dx of each material"):format(recipe.cost)
 			status.TextColor3 = Color3.fromHex("#72E56C")
 		else
 			setResult(nil)

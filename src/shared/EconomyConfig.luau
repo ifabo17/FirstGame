@@ -8,7 +8,7 @@ local M = {}
 M.M1_UNLOCK_ALL_PROTOTYPE = true
 
 M.StartingCoins = 50
-M.StartingMaterials = { scrap = 4, snack = 4, slime = 0, foam = 0, spark = 0 }
+M.StartingMaterials = { scrap = 2, snack = 2, slime = 0, foam = 0, spark = 0 } -- exactly one Toastopod (recipe costs 2 + 2)
 
 -- Storage capacity per material, indexed by (upgrades.storage + 1).
 M.StorageCapByLevel = { 10, 15, 20, 30, 40 }
@@ -16,11 +16,23 @@ M.CreatureStorageCap = 20
 -- Rebirth (system comes later): each rebirth raises the max carried per material and the dispenser stock cap.
 M.RebirthCapBonus = 10
 
-M.DispenserIntervalSeconds = 3 -- 1 unit / 3 s per unlocked material
+M.DispenserIntervalSeconds = 4 -- 1 unit / 4 s per unlocked material (slower than the machine, so collecting matters)
 M.DispenserCapacity = 10 -- base; + RebirthCapBonus per rebirth
-M.DispenserPrefill = 4 -- "pre-filled" so the first collect is satisfying (GAME_DESIGN §9)
+M.DispenserPrefill = 2 -- "pre-filled" so the first collect is satisfying (GAME_DESIGN §9)
 
 M.AssemblySeconds = 5
+
+-- Upgrade scaling (upgrades are bought later; used now for the 'potential' rate shown above the machines).
+M.DispenserSpeedFactor = 0.85 -- interval multiplier per Dispenser Speed level
+M.DispenserSpeedMaxLevel = 5
+M.AssemblerSpeedFactor = 0.88 -- assembly time multiplier per Assembler Speed level
+M.AssemblerSpeedMaxLevel = 5
+function M.dispenserInterval(level: number): number
+	return M.DispenserIntervalSeconds * M.DispenserSpeedFactor ^ level
+end
+function M.assemblySeconds(level: number): number
+	return M.AssemblySeconds * M.AssemblerSpeedFactor ^ level
+end
 M.MaxCreaturesInFlight = 4 -- belt + scanner + shipping dock; assembler blocks beyond this
 
 -- Conveyor

@@ -24,6 +24,7 @@ export type RecipeDef = {
 	creatureId: string,
 	a: MaterialId,
 	b: MaterialId,
+	cost: number, -- units of EACH material consumed
 }
 
 export type OrderView = {

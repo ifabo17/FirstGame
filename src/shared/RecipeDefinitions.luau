@@ -4,8 +4,8 @@
 local Types = require(script.Parent.Types)
 
 local Recipes: { Types.RecipeDef } = {
-	{ creatureId = "toastopod", a = "snack", b = "scrap" },
-	{ creatureId = "gloopcake", a = "snack", b = "slime" },
+	{ creatureId = "toastopod", a = "snack", b = "scrap", cost = 2 },
+	{ creatureId = "gloopcake", a = "snack", b = "slime", cost = 3 },
 }
 
 local function key(a: string, b: string): string

@@ -32,6 +32,7 @@ type Assembler = {
 	species: string,
 	a: string,
 	b: string,
+	cost: number,
 	completedUntil: number,
 }
 type PlayerProd = {
@@ -64,7 +65,7 @@ local function newState(player: Player): PlayerProd
 	local now = workspace:GetServerTimeNow()
 	local st: PlayerProd = {
 		stock = {}, nextAt = {},
-		asm = { state = "idle", endsAt = 0, species = "", a = "", b = "", completedUntil = 0 },
+		asm = { state = "idle", endsAt = 0, species = "", a = "", b = "", cost = 1, completedUntil = 0 },
 	}
 	for _, id in EconomyService.UnlockedMaterials(player) do
 		st.stock[id] = EconomyConfig.DispenserPrefill
@@ -242,20 +243,21 @@ local function startAssembly(player: Player, a: any, b: any)
 		or not EconomyService.IsCreatureUnlocked(player, recipe.creatureId) then
 		return NotifyService.Send(player, "error", "That recipe is not unlocked yet.")
 	end
-	if not (InventoryService.Has(player, a, 1) and InventoryService.Has(player, b, 1)) then
+	if not (InventoryService.Has(player, a, recipe.cost) and InventoryService.Has(player, b, recipe.cost)) then
 		return NotifyService.Send(player, "error", "Not enough materials.")
 	end
 	if ConveyorService.InFlightCount(player) >= EconomyConfig.MaxCreaturesInFlight then
 		return NotifyService.Send(player, "info", "The conveyor is full. Ship something first.")
 	end
 	-- All checks passed: spend, then start (validated above, so removal cannot fail).
-	InventoryService.RemoveMaterial(player, a, 1)
-	InventoryService.RemoveMaterial(player, b, 1)
+	InventoryService.RemoveMaterial(player, a, recipe.cost)
+	InventoryService.RemoveMaterial(player, b, recipe.cost)
 	local asm = st.asm
 	asm.state = "processing"
 	asm.endsAt = workspace:GetServerTimeNow() + EconomyConfig.AssemblySeconds
 	asm.species = recipe.creatureId
 	asm.a, asm.b = a, b
+	asm.cost = recipe.cost
 	TutorialService.Event(player, "assembly")
 	StateService.MarkDirty(player)
 end
@@ -273,8 +275,8 @@ function M.Init()
 		local st = state[player]
 		if st and st.asm.state ~= "idle" and st.asm.a ~= "" then
 			-- Unfinished assembly: refund materials (ARCHITECTURE §5).
-			InventoryService.AddMaterial(player, st.asm.a, 1)
-			InventoryService.AddMaterial(player, st.asm.b, 1)
+			InventoryService.AddMaterial(player, st.asm.a, st.asm.cost)
+			InventoryService.AddMaterial(player, st.asm.b, st.asm.cost)
 		end
 		ConveyorService.FlushPlayer(player)
 		state[player] = nil

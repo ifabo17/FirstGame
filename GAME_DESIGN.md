@@ -89,9 +89,10 @@ When a creature reaches the scanner, a needle sweeps across a bar with a wide gr
 | Value | Start |
 |---|---|
 | Starting coins | 50 |
-| Starting materials | 4 Snack, 4 Scrap |
+| Starting materials | 2 Snack, 2 Scrap (exactly one Toastopod) |
 | Storage capacity per material | 10 |
-| Dispenser rate | 1 unit / 3 s per unlocked material |
+| Dispenser rate | 1 unit / 4 s per unlocked material (slower than the machine so collecting matters) |
+| Recipe cost | Toastopod 2+2; Gloopcake 3+3 (units of each material; later recipes cost more) |
 | Assembly time | 5 s |
 | Conveyor travel | ~4 s |
 | First upgrade cost | 100 coins |

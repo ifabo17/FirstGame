@@ -71,9 +71,7 @@ Future designs (documentation only, no assets until approved): **Gearslug** (Scr
 
 ## 6. Quality control
 
-When a creature reaches the scanner, a needle sweeps across a bar with a wide green zone.
-- Tap in green: **Perfect** ×1.5 value. Yellow: **Fine** ×1.25. Anywhere else, or ignore for 4 s: **Standard** ×1.0.
-- Never a penalty below Standard. Green zone is wide (≥25% of bar) and touch-friendly.
+**Automatic (CEO 2026-12-19: the tap mini-game was too click-heavy).** Each creature pauses ~1.2 s at the scanner, then quality is rolled by weight: **Standard** ×1.0 (60%), **Fine** ×1.25 (30%), **Perfect** ×1.5 (10%). No input needed. Scanner upgrades / rebirths later shift the odds toward Fine/Perfect. Never a penalty below Standard.
 
 ## 7. Orders, shipping, display
 

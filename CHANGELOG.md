@@ -2,6 +2,9 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Quality scan is automatic (no tapping): weighted roll after a 1.2 s scan; result toast only. QcTap remote removed.
+- Recipe terminal opens from a step-on pad in front of it (no E prompt); closes when you walk off.
+
 - Orders are now mixed (several different creatures per order). The permanent "Fill orders to earn coins and XP" message is gone: it is now part of the tutorial's ship step, and the final tip disappears once Assembler Mk2 is bought. Objective panel hides when empty.
 - Rate signs (stations only): per second, no max, hidden on the Slime station until Assembler Mk2 is bought; the assembler has no sign. (Rule: never show an indicator on an unpurchased machine.)
 

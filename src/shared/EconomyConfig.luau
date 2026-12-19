@@ -46,14 +46,11 @@ M.XpPerShipBase = 10 -- Standard, tier 1. ASSUMPTION: scaled by tier and by qual
 
 M.QualityMultiplier = { Standard = 1.0, Fine = 1.25, Perfect = 1.5 } :: { [string]: number }
 
--- Quality control (GAME_DESIGN §6). Bar positions are 0..1.
+-- Quality control: automatic, no clicking (CEO 2026-12-19). The scanner takes ScanSeconds, then the
+-- server rolls a quality by weight. Later upgrades/rebirths shift the weights toward Fine/Perfect.
 M.Qc = {
-	TimeoutSeconds = 4,
-	SweepSeconds = 1.4, -- one direction end to end
-	GreenCenter = 0.5,
-	GreenHalfWidth = 0.15, -- green zone = 30% of bar (>= 25%)
-	YellowHalfWidth = 0.30, -- yellow = band outside green up to this half width
-	LatencyAllowance = 0.08, -- seconds subtracted from tap time on the server
+	ScanSeconds = 1.2,
+	Weights = { Standard = 0.6, Fine = 0.3, Perfect = 0.1 } :: { [string]: number },
 }
 
 -- Orders (GAME_DESIGN §7)
@@ -82,7 +79,6 @@ M.AutosaveSeconds = 120
 -- Rate limits (token bucket): rate per second, burst
 M.RateLimits = {
 	StartAssembly = { rate = 2, burst = 4 },
-	QcTap = { rate = 5, burst = 5 },
 	SkipTutorial = { rate = 1, burst = 2 },
 	RequestState = { rate = 1, burst = 3 },
 	Prompt = { rate = 3, burst = 5 },

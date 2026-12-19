@@ -69,14 +69,4 @@ function M.positionAt(pts: { Vector3 }, alpha: number): Vector3
 	return pts[#pts]
 end
 
--- QC needle position 0..1 (triangle wave) given seconds since scan start.
-function M.needlePosition(elapsed: number): number
-	local sweep = EconomyConfig.Qc.SweepSeconds
-	local x = (math.max(elapsed, 0) / sweep) % 2
-	if x <= 1 then
-		return x
-	end
-	return 2 - x
-end
-
 return M

@@ -12,9 +12,9 @@ local RateLimiter = require(script.Parent.RateLimiter)
 
 local STEP_TEXT = {
 	"Grab materials! Step on the glowing Snack and Scrap pads.",
-	"Open the recipe terminal, pick Snack + Scrap, press Build.",
+	"Step on the recipe pad, pick Snack + Scrap, press Build.",
 	"Your Toastopod is being built...",
-	"Tap in the green when the scanner starts!",
+	"The scanner checks quality automatically. Just wait a moment!",
 	"Ship it at the shipping terminal. Filling orders earns coins and XP!",
 	("Save %d coins, then stand on the golden Slime pad to buy Assembler Mk2!"):format(EconomyConfig.Machines.assembler2.cost),
 }

@@ -109,7 +109,23 @@ local function buildTerminal(plot: Model)
 	local pos = FactoryLayout.RecipeTerminalPos
 	mk(m, "Body", Vector3.new(4, 5, 3), CFrame.new(pos + Vector3.new(0, 2.5, 0)), GRAY)
 	local screen = mk(m, "Screen", Vector3.new(3.2, 2, 0.3), CFrame.new(pos + Vector3.new(0, 4, 1.6)), Color3.fromRGB(40, 220, 200), Enum.Material.Neon)
-	prompt(screen, "RecipePrompt", "Choose recipe", "Recipe Terminal")
+	screen.Name = "Screen"
+	-- Step-on pad in front of the terminal (replaces the E prompt): the client opens the menu while you stand on it.
+	local pad = mk(m, "RecipePad", Vector3.new(8, 0.4, 8), CFrame.new(pos + Vector3.new(0, 0.2, 6.5)), Color3.fromRGB(40, 220, 200), Enum.Material.Neon)
+	pad.CanCollide = false
+	local sg = Instance.new("SurfaceGui")
+	sg.Face = Enum.NormalId.Top
+	sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	sg.PixelsPerStud = 30
+	sg.Parent = pad
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = "STEP HERE\nRECIPES"
+	lbl.TextColor3 = Color3.fromRGB(20, 25, 35)
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextScaled = true
+	lbl.Parent = sg
 	lamp(m, pos + Vector3.new(0, 6, 0))
 	m.Parent = plot
 end

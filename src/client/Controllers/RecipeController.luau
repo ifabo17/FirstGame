@@ -2,6 +2,8 @@
 -- Recipe terminal: pick two materials, see what you are building (or "???" until discovered), then Build.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Ui = require(script.Parent.Parent.Ui)
@@ -396,12 +398,35 @@ function M.Init(gui: ScreenGui)
 		panel.Visible = false
 	end)
 
+	-- Step-on pad: the menu opens when you step on the pad and closes when you walk off.
 	task.spawn(function()
 		local plot = workspace:WaitForChild("FactoryPlot")
-		local prompt = plot:WaitForChild("RecipeTerminal"):WaitForChild("Screen"):WaitForChild("RecipePrompt") :: ProximityPrompt
-		prompt.Triggered:Connect(open)
-		prompt.PromptHidden:Connect(function()
-			panel.Visible = false
+		local pad = plot:WaitForChild("RecipeTerminal"):WaitForChild("RecipePad") :: BasePart
+		local inside = false
+		local acc = 0
+		RunService.Heartbeat:Connect(function(dt: number)
+			acc += dt
+			if acc < 0.1 then
+				return
+			end
+			acc = 0
+			local char = Players.LocalPlayer.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			local now = false
+			if root and root:IsA("BasePart") then
+				local rel = pad.CFrame:PointToObjectSpace(root.Position)
+				local half = pad.Size / 2
+				now = math.abs(rel.X) <= half.X and math.abs(rel.Z) <= half.Z and math.abs(rel.Y) <= 8
+			end
+			if now and not inside then
+				local s = ClientState.get()
+				if s and s.isOwner == true then
+					open()
+				end
+			elseif inside and not now then
+				panel.Visible = false
+			end
+			inside = now
 		end)
 	end)
 end

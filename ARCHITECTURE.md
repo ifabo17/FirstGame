@@ -38,7 +38,7 @@ Services are plain ModuleScripts with `Init()` then `Start()`; no frameworks.
 
 The server owns: coins, XP, levels, inventory, storage caps, recipe validation, machine timers, creature creation, conveyor progress, QC result, orders and rewards, upgrades, plot ownership.
 
-The client only **requests** (`CollectMaterials`, `StartAssembly(materialA, materialB)`, `QcTap(creatureId, clientTime)`, `Ship(creatureId)`, `BuyUpgrade(id)`, `SetDisplay(slot, species)`, `SkipTutorial`) and renders state it receives.
+The client only **requests** (`CollectMaterials`, `StartAssembly(materialA, materialB)`, `Ship(creatureId)`, `BuyUpgrade(id)`, `SetDisplay(slot, species)`, `SkipTutorial`) and renders state it receives.
 
 Every request handler:
 1. Rate-limit per player per remote (token bucket; e.g. 5/s).
@@ -47,7 +47,7 @@ Every request handler:
 4. Verify state: machine idle, materials present, coins sufficient, creature exists and not yet shipped.
 5. Mutate state atomically, then push the result.
 
-QC timing: server records when the needle started; the client sends only "tapped". Server computes the zone from its own clock with a small latency allowance. Rewards are keyed to a server-generated `creatureId` that is consumed once, so repeated remotes can't duplicate payouts.
+QC is automatic: the server times the scan and rolls the quality (no client input). Rewards are keyed to a server-generated `creatureId` that is consumed once, so repeated remotes can't duplicate payouts.
 
 ## 4. Simulation and performance
 

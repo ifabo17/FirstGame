@@ -34,7 +34,7 @@ local function defaultData(): { [string]: any }
 		materials = table.clone(EconomyConfig.StartingMaterials),
 		creatures = {},
 		discovered = {},
-		upgrades = { dispenserSpeed = 0, storage = 0, assemblerSpeed = 0, orderBoard = 0, autoLoader = 0 },
+		upgrades = { dispenserSpeed = 0, storage = 0, assemblerSpeed = 0, orderBoard = 0, autoLoader = 0, moveSpeed = 0 },
 		display = {},
 		tutorialDone = false,
 		machines = { assembler2 = false }, -- purchased machines (unlock recipes)

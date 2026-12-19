@@ -2,6 +2,8 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Walk speed raised from 16 to 20; MovementService has the hook for a future percentage Movement Speed upgrade.
+
 - Building a creature now pays a base reward (20% of its value in coins, 5 XP per tier), no toast.
 
 - Recipe book rows for discovered creatures are tappable: tap one to select its materials. Foam/Spark no longer appear in M1 (no stations for them yet); level-based unlocks return in M3.

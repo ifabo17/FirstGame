@@ -16,6 +16,7 @@ Every CEO decision is recorded here with a date. Approved items change only with
 | D-08 | **Expandable factory (proposed 2026-12-19, CEO asked).** Start with the current floor (72×60); buy "Factory Expansion" levels that unlock new floor sections, extra machine slots (more assemblers, dispensers, display pedestals), and later cosmetic upgrades. Placed in M3/M4; M1 is fixed-size. | Approve in principle; details in M3 planning | **Open** |
 | D-09 | Rebirth (later): permanent coin multiplier (+25% per rebirth, additive), bigger starting cash (50 + 100 per rebirth), +10 carry cap per material (cap already in code). | Approve in principle | **Proposed** |
 | D-10 | Belt capacity is an upgrade (start 8). **Auto-Shipper is unlocked by a future rebirth tier (CEO 2026-12-19), not bought in the early game**; no auto-ship by default so shipping stays a choice (orders vs storage). | Approve in principle | **Proposed** (belt start value 8 approved by CEO 2026-12-19) |
+| D-12 | **Movement Speed upgrade (CEO 2026-12-19):** coin upgrade, +8% walk speed per level, 5 levels (hook exists; base speed raised 16 to 20 now). | Build with the upgrade terminal (M3) | **Proposed** |
 | D-11 | Three-material recipes as rarer creatures (M4), possibly machine-gated. | Revisit at M4 planning | **Proposed** |
 
 ## Spec review: contradictions and gaps (resolved by proposal, needing D-01 approval)

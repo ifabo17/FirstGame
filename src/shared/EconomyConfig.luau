@@ -23,6 +23,13 @@ M.DispenserPrefill = 2 -- "pre-filled" so the first collect is satisfying (GAME_
 M.AssemblySeconds = 5
 -- Every finished build pays a small guaranteed reward (CEO 2026-12-19), on top of order/ship rewards.
 M.BuildReward = { coinsFractionOfValue = 0.2, xpPerTier = 5 }
+-- Walk speed (Roblox default is 16). A future coin upgrade adds +MoveSpeedBonusPerLevel (a percentage) per level.
+M.BaseWalkSpeed = 20
+M.MoveSpeedBonusPerLevel = 0.08
+M.MoveSpeedMaxLevel = 5
+function M.walkSpeed(upgradeLevel: number): number
+	return M.BaseWalkSpeed * (1 + M.MoveSpeedBonusPerLevel * math.clamp(upgradeLevel, 0, M.MoveSpeedMaxLevel))
+end
 M.MaxBatch = 20 -- most creatures one Build press can queue
 
 -- Upgrade scaling (upgrades are bought later; used now for the 'potential' rate shown above the machines).

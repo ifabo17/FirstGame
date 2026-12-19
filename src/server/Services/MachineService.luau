@@ -50,6 +50,11 @@ local function applyVisuals(owner: Player?)
 	local bin = disp:FindFirstChild("Bin_slime") :: Part?
 	if bin then
 		bin.Transparency = if owned then 0 else 0.6
+		-- No rate sign on a machine that has not been purchased yet.
+		local sign = bin:FindFirstChild("RateSign") :: BillboardGui?
+		if sign then
+			sign.Enabled = owned
+		end
 	end
 	pad.Color = if owned then Color3.fromRGB(110, 230, 100) else BUY_COLOR
 	local label = padLabel()

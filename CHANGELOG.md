@@ -3,7 +3,7 @@
 ## 0.1.1-dev – 2026-12-19
 
 - Orders are now mixed (several different creatures per order). The permanent "Fill orders to earn coins and XP" message is gone: it is now part of the tutorial's ship step, and the final tip disappears once Assembler Mk2 is bought. Objective panel hides when empty.
-- Rate signs show per-minute figures.
+- Rate signs (stations only): per second, no max, hidden on the Slime station until Assembler Mk2 is bought; the assembler has no sign. (Rule: never show an indicator on an unpurchased machine.)
 
 - Economy: recipes cost 2+2 (Toastopod) / 3+3 (Gloopcake); start with 2+2; stations produce 1 per 4 s. Rate indicators float above each station and the assembler (current rate and best rate with upgrades).
 

@@ -43,14 +43,14 @@ local function applyVisuals(owner: Player?)
 	local owned = owns(owner)
 	local cost = EconomyConfig.Machines[MACHINE].cost
 	local disp = plot:FindFirstChild("Dispenser")
-	if not disp or not slimePad then
+	local pad = slimePad
+	if not disp or not pad then
 		return
 	end
 	local bin = disp:FindFirstChild("Bin_slime") :: Part?
 	if bin then
 		bin.Transparency = if owned then 0 else 0.6
 	end
-	local pad = slimePad
 	pad.Color = if owned then Color3.fromRGB(110, 230, 100) else BUY_COLOR
 	local label = padLabel()
 	if label then

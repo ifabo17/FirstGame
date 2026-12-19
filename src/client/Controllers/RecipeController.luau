@@ -185,7 +185,7 @@ function M.Init(gui: ScreenGui)
 	maxBtn.LayoutOrder = 4
 	maxBtn.TextSize = 20
 
-	local bookTitle = Ui.label(panel, "BookTitle", "RECIPE BOOK", UDim2.new(1, 0, 0, 18), UDim2.new(), 14)
+	local bookTitle = Ui.label(panel, "BookTitle", "RECIPE BOOK (tap one to select it)", UDim2.new(1, 0, 0, 18), UDim2.new(), 14)
 	bookTitle.LayoutOrder = 7
 	bookTitle.TextColor3 = MUTED
 	local book = Instance.new("Frame")
@@ -254,6 +254,8 @@ function M.Init(gui: ScreenGui)
 		end
 	end
 
+	local refresh: () -> () -- defined below; recipe rows call it
+
 	local function refreshBook(discovered: { [string]: boolean }, unlockedCreatures: { [string]: boolean })
 		for _, c in book:GetChildren() do
 			if c:IsA("GuiObject") then
@@ -281,12 +283,32 @@ function M.Init(gui: ScreenGui)
 				end
 				local l = Ui.label(row, "Text", "  " .. text, UDim2.fromScale(1, 1), UDim2.new(), 16)
 				l.TextColor3 = if known then WHITE else MUTED
+				if known then
+					-- Tap a discovered recipe to select its two materials (no need to pick them by hand).
+					local active = #selected == 2 and RecipeDefinitions.lookup(selected[1], selected[2]) == r
+					if active then
+						addStroke(row, YELLOW, 2)
+					end
+					row.Size = UDim2.new(1, 0, 0, 38)
+					local hit = Instance.new("TextButton")
+					hit.Name = "Select"
+					hit.BackgroundTransparency = 1
+					hit.Text = ""
+					hit.Size = UDim2.fromScale(1, 1)
+					hit.ZIndex = 5
+					hit.Parent = row
+					hit.Activated:Connect(function()
+						selected = { r.a, r.b }
+						qty = 1
+						refresh()
+					end)
+				end
 			end
 		end
-		bookTitle.Text = ("RECIPE BOOK   %d / %d discovered"):format(found, total)
+		bookTitle.Text = ("RECIPE BOOK   %d / %d discovered   (tap one to select it)"):format(found, total)
 	end
 
-	local function refresh()
+	refresh = function()
 		local s: { [string]: any } = ClientState.get() or {}
 		local discovered: { [string]: boolean } = s.discovered or {}
 		for id, b in tileButtons do

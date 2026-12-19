@@ -57,8 +57,9 @@ function M.IsMaterialUnlocked(player: Player, id: string): boolean
 	if gate and not ownsMachine(player, gate) then
 		return false
 	end
-	if EconomyConfig.M1_UNLOCK_ALL_PROTOTYPE and M1_MATERIALS[id] then
-		return true
+	if EconomyConfig.M1_UNLOCK_ALL_PROTOTYPE then
+		-- M1 has stations only for snack/scrap/slime; foam and spark stay locked (and hidden) until M3.
+		return M1_MATERIALS[id] == true
 	end
 	return M.Level(player) >= def.unlockLevel
 end

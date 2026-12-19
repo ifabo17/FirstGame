@@ -2,6 +2,8 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Recipe book rows for discovered creatures are tappable: tap one to select its materials. Foam/Spark no longer appear in M1 (no stations for them yet); level-based unlocks return in M3.
+
 - Removed the Skip-tutorial button (and its remote); the tutorial is just short instruction tips.
 
 - Recipe terminal: quantity selector ([-] N [+] MAX, up to 20) queues a batch; materials are paid up front, builds run back to back, queue shown in the inventory bar.

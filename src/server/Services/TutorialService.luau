@@ -3,12 +3,10 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Remotes = require(Shared:WaitForChild("Remotes"))
 local EconomyConfig = require(Shared:WaitForChild("EconomyConfig"))
 local PlayerDataService = require(script.Parent.PlayerDataService)
 local StateService = require(script.Parent.StateService)
 local PlotService = require(script.Parent.PlotService)
-local RateLimiter = require(script.Parent.RateLimiter)
 
 local STEP_TEXT = {
 	"Grab materials! Step on the glowing Snack and Scrap pads.",
@@ -50,21 +48,7 @@ function M.Init()
 	end)
 end
 
-function M.Start()
-	Remotes.get("SkipTutorial").OnServerEvent:Connect(function(player: Player)
-		local rl = EconomyConfig.RateLimits.SkipTutorial
-		if not RateLimiter.allow(player, "SkipTutorial", rl.rate, rl.burst) then
-			return
-		end
-		local d = PlayerDataService.Data(player)
-		if d and not d.tutorialDone then
-			d.tutorialDone = true
-			steps[player] = DONE_STEP
-			PlayerDataService.MarkDirty(player)
-			StateService.MarkDirty(player)
-		end
-	end)
-end
+function M.Start() end
 
 function M.PlayerReady(player: Player)
 	local d = PlayerDataService.Data(player)

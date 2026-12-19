@@ -80,7 +80,6 @@ M.AutosaveSeconds = 120
 -- Rate limits (token bucket): rate per second, burst
 M.RateLimits = {
 	StartAssembly = { rate = 2, burst = 4 },
-	SkipTutorial = { rate = 1, burst = 2 },
 	RequestState = { rate = 1, burst = 3 },
 	Prompt = { rate = 3, burst = 5 },
 }

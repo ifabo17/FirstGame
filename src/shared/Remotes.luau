@@ -5,7 +5,7 @@ local RunService = game:GetService("RunService")
 
 local Names = {
 	-- client -> server
-	ClientToServer = { "StartAssembly", "SkipTutorial", "RequestState" },
+	ClientToServer = { "StartAssembly", "RequestState" },
 	-- server -> client
 	ServerToClient = { "StateUpdate", "Notify", "ConveyorMove", "ConveyorRemove", "QcStart", "QcResult" },
 }

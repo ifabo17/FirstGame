@@ -7,7 +7,6 @@ local Ui = require(script.Parent.Parent.Ui)
 local ClientState = require(script.Parent.Parent.ClientState)
 local CreatureDefinitions = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("CreatureDefinitions"))
 local MaterialDefinitions = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("MaterialDefinitions"))
-local Remotes = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Remotes"))
 
 local M = {}
 
@@ -80,13 +79,6 @@ function M.Init(gui: ScreenGui)
 	objLabel.AutomaticSize = Enum.AutomaticSize.Y
 	objLabel.TextXAlignment = Enum.TextXAlignment.Center
 
-	local skip = Ui.button(top, "SkipTutorial", "Skip tutorial", UDim2.fromOffset(150, Ui.MIN_BUTTON), UDim2.new(), Vector2.zero, Color3.fromRGB(90, 95, 110))
-	skip.LayoutOrder = 3
-	skip.TextSize = 16
-	skip.Activated:Connect(function()
-		Remotes.get("SkipTutorial"):FireServer()
-	end)
-
 	-- ===== Orders (middle-right) =====
 	local orders = Ui.frame(gui, "Orders", UDim2.fromScale(0.22, 0), UDim2.new(1, -8, 0.5, 0), Vector2.new(1, 0.5), DARK, 0.2)
 	orders.AutomaticSize = Enum.AutomaticSize.Y
@@ -131,7 +123,6 @@ function M.Init(gui: ScreenGui)
 
 		objLabel.Text = s.objective or ""
 		obj.Visible = (s.objective or "") ~= ""
-		skip.Visible = not s.tutorialDone and s.isOwner == true
 		for _, r in orderRows do
 			r:Destroy()
 		end

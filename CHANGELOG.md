@@ -2,6 +2,8 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Removed the Skip-tutorial button (and its remote); the tutorial is just short instruction tips.
+
 - Recipe terminal: quantity selector ([-] N [+] MAX, up to 20) queues a batch; materials are paid up front, builds run back to back, queue shown in the inventory bar.
 - HUD re-laid out for phones: coins + level top-center, orders middle-right, inventory bottom-center. Recipe panel auto-shrinks to fit small screens.
 - Discovery popup made more robust (preview failure no longer hides it).

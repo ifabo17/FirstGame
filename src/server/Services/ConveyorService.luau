@@ -88,6 +88,16 @@ function M.InFlightCount(player: Player): number
 	return n
 end
 
+function M.InFlightOfSpecies(player: Player, species: string): number
+	local n = 0
+	for _, rec in creatures do
+		if rec.owner == player and rec.species == species then
+			n += 1
+		end
+	end
+	return n
+end
+
 -- Returns the new server-generated creatureId.
 function M.Spawn(player: Player, species: string): string
 	seq += 1

@@ -61,3 +61,5 @@
 - 0.1.4-dev (v28): variety bonus on mixed orders (+15%/extra kind), first-discovery reward (2x base value), first-Perfect reward per creature (4x base value) with a [Perfect] tag in the recipe book.
 
 - v29: auto-ship reverted at CEO request; manual shipping on the ship pad is back (Auto-Shipper reserved for a future rebirth).
+
+- v30: one-tap Build Order (tap an order in the Orders panel while standing on the recipe pad; queues every creature it still needs, mixed orders supported via an assembler job queue).

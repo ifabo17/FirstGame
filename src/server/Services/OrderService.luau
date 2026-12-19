@@ -13,6 +13,10 @@ local InventoryService = require(script.Parent.InventoryService)
 local PlotService = require(script.Parent.PlotService)
 local ConveyorService = require(script.Parent.ConveyorService)
 local TutorialService = require(script.Parent.TutorialService)
+local ProductionService = require(script.Parent.ProductionService)
+local RateLimiter = require(script.Parent.RateLimiter)
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local RecipeDefinitions = require(Shared:WaitForChild("RecipeDefinitions"))
 
 type Slot = { order: Types.OrderView?, refillAt: number }
 
@@ -102,7 +106,87 @@ function M.Init()
 	end)
 end
 
+local function onRecipePad(player: Player): boolean
+	local pad = PlotService.GetPlot():FindFirstChild("RecipePad", true)
+	local char = player.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not (pad and pad:IsA("BasePart") and root and root:IsA("BasePart")) then
+		return false
+	end
+	local rel = pad.CFrame:PointToObjectSpace(root.Position)
+	local half = pad.Size / 2
+	return math.abs(rel.X) <= half.X and math.abs(rel.Z) <= half.Z and math.abs(rel.Y) <= 8
+end
+
+-- One tap: queue everything this order still needs (minus what is already built or queued).
+local function buildOrder(player: Player, orderId: any)
+	local rl = EconomyConfig.RateLimits.BuildOrder
+	if not RateLimiter.allow(player, "BuildOrder", rl.rate, rl.burst) then
+		return
+	end
+	if type(orderId) ~= "number" or not PlotService.IsOwner(player) then
+		return
+	end
+	if not onRecipePad(player) then
+		return NotifyService.Send(player, "info", "Step on the recipe pad to build for an order.")
+	end
+	local order: Types.OrderView? = nil
+	for _, s in slots[player] or {} do
+		if s.order and s.order.id == orderId then
+			order = s.order
+		end
+	end
+	if not order then
+		return
+	end
+	local queued, missing, already = {}, {}, 0
+	for _, it in order.items do
+		local need = it.qty - it.filled - ConveyorService.InFlightOfSpecies(player, it.species) - ProductionService.QueuedOfSpecies(player, it.species)
+		local def = CreatureDefinitions.Defs[it.species]
+		if need <= 0 then
+			already += 1
+			continue
+		end
+		local recipe: any = nil
+		for _, r in RecipeDefinitions.Recipes do
+			if r.creatureId == it.species then
+				recipe = r
+			end
+		end
+		if not recipe or not EconomyService.IsCreatureUnlocked(player, it.species)
+			or not (EconomyService.IsMaterialUnlocked(player, recipe.a) and EconomyService.IsMaterialUnlocked(player, recipe.b)) then
+			continue
+		end
+		local canMake = math.min(InventoryService.Count(player, recipe.a), InventoryService.Count(player, recipe.b))
+		canMake = math.floor(canMake / recipe.cost)
+		local n = math.min(need, canMake)
+		if n < need then
+			table.insert(missing, def.displayName)
+		end
+		if n >= 1 then
+			InventoryService.RemoveMaterial(player, recipe.a, recipe.cost * n)
+			InventoryService.RemoveMaterial(player, recipe.b, recipe.cost * n)
+			ProductionService.QueueJob(player, it.species, recipe.a, recipe.b, recipe.cost, n)
+			table.insert(queued, ("%dx %s"):format(n, def.displayName))
+		end
+	end
+	if #queued > 0 then
+		local msg = "Building for order: " .. table.concat(queued, ", ")
+		if #missing > 0 then
+			msg ..= ". Need more materials for " .. table.concat(missing, ", ")
+		end
+		NotifyService.Send(player, "success", msg)
+	elseif #missing > 0 then
+		NotifyService.Send(player, "error", "Not enough materials for " .. table.concat(missing, ", "))
+	elseif already > 0 then
+		NotifyService.Send(player, "info", "Everything for this order is already built or queued.")
+	end
+end
+
 function M.Start()
+	Remotes.get("BuildOrder").OnServerEvent:Connect(function(player: Player, orderId: any)
+		buildOrder(player, orderId)
+	end)
 	shipPad = PlotService.GetPlot():FindFirstChild("ShipPad", true) :: BasePart?
 end
 

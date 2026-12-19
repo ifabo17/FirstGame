@@ -87,6 +87,7 @@ M.AutosaveSeconds = 120
 M.RateLimits = {
 	StartAssembly = { rate = 2, burst = 4 },
 	RequestState = { rate = 1, burst = 3 },
+	BuildOrder = { rate = 2, burst = 3 },
 	Prompt = { rate = 3, burst = 5 },
 }
 

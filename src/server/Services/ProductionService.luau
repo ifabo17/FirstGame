@@ -26,6 +26,7 @@ local TICK_INTERVAL = 0.2
 local COMPLETED_LAMP_SECONDS = 1.2
 local ID_MAX_LEN = 16
 
+type Job = { species: string, a: string, b: string, cost: number, count: number }
 type Assembler = {
 	state: string, -- idle | processing | blocked
 	endsAt: number,
@@ -35,6 +36,7 @@ type Assembler = {
 	cost: number,
 	remaining: number, -- queued builds after the one in progress
 	completedUntil: number,
+	pending: { Job }, -- paid-for jobs that start when the current batch is done (e.g. a mixed order)
 }
 type PlayerProd = {
 	stock: { [string]: number },
@@ -65,7 +67,7 @@ local function newState(player: Player): PlayerProd
 	local now = workspace:GetServerTimeNow()
 	local st: PlayerProd = {
 		stock = {}, nextAt = {},
-		asm = { state = "idle", endsAt = 0, species = "", a = "", b = "", cost = 1, remaining = 0, completedUntil = 0 },
+		asm = { state = "idle", endsAt = 0, species = "", a = "", b = "", cost = 1, remaining = 0, completedUntil = 0, pending = {} },
 	}
 	for _, id in EconomyService.UnlockedMaterials(player) do
 		st.stock[id] = EconomyConfig.DispenserPrefill
@@ -134,6 +136,13 @@ local function finishAssembly(player: Player, st: PlayerProd, now: number)
 		a.remaining -= 1
 		a.state = "processing"
 		a.endsAt = now + EconomyConfig.AssemblySeconds
+	end
+	if a.state == "idle" and #a.pending > 0 then -- next paid-for job (mixed orders)
+		local job = table.remove(a.pending, 1) :: Job
+		a.state = "processing"
+		a.endsAt = now + EconomyConfig.AssemblySeconds
+		a.species, a.a, a.b, a.cost = job.species, job.a, job.b, job.cost
+		a.remaining = job.count - 1
 	end
 	TutorialService.Event(player, "spawned")
 	StateService.MarkDirty(player)
@@ -283,12 +292,55 @@ local function startAssembly(player: Player, a: any, b: any, countArg: any)
 	StateService.MarkDirty(player)
 end
 
+-- Materials for the job must already be paid. Starts right away when idle, otherwise waits in line.
+function M.QueueJob(player: Player, species: string, a: string, b: string, cost: number, count: number)
+	local st = state[player]
+	if not st or count < 1 then
+		return
+	end
+	local asm = st.asm
+	if asm.state == "idle" and #asm.pending == 0 then
+		asm.state = "processing"
+		asm.endsAt = workspace:GetServerTimeNow() + EconomyConfig.AssemblySeconds
+		asm.species, asm.a, asm.b, asm.cost = species, a, b, cost
+		asm.remaining = count - 1
+		TutorialService.Event(player, "assembly")
+	else
+		table.insert(asm.pending, { species = species, a = a, b = b, cost = cost, count = count })
+	end
+	StateService.MarkDirty(player)
+end
+
+-- Creatures of this species still to be built (in progress + queued).
+function M.QueuedOfSpecies(player: Player, species: string): number
+	local st = state[player]
+	if not st then
+		return 0
+	end
+	local n = 0
+	if st.asm.state ~= "idle" and st.asm.species == species then
+		n += 1 + st.asm.remaining
+	end
+	for _, job in st.asm.pending do
+		if job.species == species then
+			n += job.count
+		end
+	end
+	return n
+end
+
 function M.Init()
 	StateService.RegisterProvider(function(player, snap)
 		local st = state[player]
 		snap.dispenser = if st then table.clone(st.stock) else {}
 		snap.assembler = if st then st.asm.state else "idle"
-		snap.queue = if st then st.asm.remaining else 0
+		local q = if st then st.asm.remaining else 0
+		if st then
+			for _, job in st.asm.pending do
+				q += job.count
+			end
+		end
+		snap.queue = q
 	end)
 	PlotService.OnAssigned(function(player)
 		state[player] = newState(player)
@@ -300,6 +352,12 @@ function M.Init()
 			local units = 1 + st.asm.remaining -- in-progress + queued builds
 			InventoryService.AddMaterial(player, st.asm.a, st.asm.cost * units)
 			InventoryService.AddMaterial(player, st.asm.b, st.asm.cost * units)
+		end
+		if st then
+			for _, job in st.asm.pending do
+				InventoryService.AddMaterial(player, job.a, job.cost * job.count)
+				InventoryService.AddMaterial(player, job.b, job.cost * job.count)
+			end
 		end
 		ConveyorService.FlushPlayer(player)
 		state[player] = nil

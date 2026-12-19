@@ -5,6 +5,7 @@
 --   left-middle : Inventory stack (only materials you have unlocked)
 local Ui = require(script.Parent.Parent.Ui)
 local ClientState = require(script.Parent.Parent.ClientState)
+local Remotes = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Remotes"))
 local CreatureDefinitions = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("CreatureDefinitions"))
 local MaterialDefinitions = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("MaterialDefinitions"))
 
@@ -83,10 +84,10 @@ function M.Init(gui: ScreenGui)
 	ol.SortOrder = Enum.SortOrder.LayoutOrder
 	ol.Parent = orders
 	pad(orders, 6, 8)
-	local title = Ui.label(orders, "Title", "ORDERS", UDim2.new(1, 0, 0, 20), UDim2.new(), 16)
+	local title = Ui.label(orders, "Title", "ORDERS (tap to build)", UDim2.new(1, 0, 0, 20), UDim2.new(), 16)
 	title.LayoutOrder = 0
 	title.TextColor3 = Color3.fromRGB(180, 200, 255)
-	local orderRows: { TextLabel } = {}
+	local orderRows: { TextButton } = {}
 
 	-- ===== Inventory (left-middle vertical stack: colour swatch + count/cap per material) =====
 	local inv = Ui.frame(gui, "Inventory", UDim2.fromOffset(120, 0), UDim2.new(0, 8, 0.5, 0), Vector2.new(0, 0.5), DARK, 0.2)
@@ -151,7 +152,26 @@ function M.Init(gui: ScreenGui)
 				local def = CreatureDefinitions.get(it.species)
 				table.insert(parts2, ("%s %d/%d"):format(def and def.displayName or it.species, it.filled, it.qty))
 			end
-			local row = Ui.label(orders, "Order" .. i, ("%s\n+%d coins"):format(table.concat(parts2, "  ·  "), o.coins), UDim2.new(1, 0, 0, 0), UDim2.new(), 15)
+			local row = Instance.new("TextButton")
+			row.Name = "Order" .. i
+			row.BackgroundColor3 = Color3.fromRGB(40, 58, 92)
+			row.BackgroundTransparency = 0.3
+			row.AutoButtonColor = true
+			row.Size = UDim2.new(1, 0, 0, 0)
+			row.Font = Ui.Font
+			row.TextSize = 15
+			row.TextColor3 = Color3.new(1, 1, 1)
+			row.TextWrapped = true
+			row.TextXAlignment = Enum.TextXAlignment.Left
+			row.Text = ("%s\n+%d coins"):format(table.concat(parts2, "  ·  "), o.coins)
+			local rc = Instance.new("UICorner")
+			rc.CornerRadius = UDim.new(0, 6)
+			rc.Parent = row
+			row.Parent = orders
+			local orderId = o.id
+			row.Activated:Connect(function()
+				Remotes.get("BuildOrder"):FireServer(orderId)
+			end)
 			row.AutomaticSize = Enum.AutomaticSize.Y
 			row.LayoutOrder = i
 			table.insert(orderRows, row)

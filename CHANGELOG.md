@@ -2,6 +2,8 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Shipping is a step-on pad too (ships the creature at the dock while you stand on it). Floor enlarged to 90x90 and everything re-laid out so all pads have room.
+
 - Quality scan is automatic (no tapping): weighted roll after a 1.2 s scan; result toast only. QcTap remote removed.
 - Recipe terminal opens from a step-on pad in front of it (no E prompt); closes when you walk off.
 

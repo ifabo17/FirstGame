@@ -15,7 +15,7 @@ local STEP_TEXT = {
 	"Step on the recipe pad, pick Snack + Scrap, press Build.",
 	"Your Toastopod is being built...",
 	"The scanner checks quality automatically. Just wait a moment!",
-	"Ship it at the shipping terminal. Filling orders earns coins and XP!",
+	"Step on the shipping pad to ship it. Filling orders earns coins and XP!",
 	("Save %d coins, then stand on the golden Slime pad to buy Assembler Mk2!"):format(EconomyConfig.Machines.assembler2.cost),
 }
 local DONE_STEP = #STEP_TEXT + 1

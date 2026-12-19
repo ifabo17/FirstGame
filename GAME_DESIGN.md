@@ -151,7 +151,9 @@ Tutorial is skippable (button + auto-skip for returning players). Text is one sh
 - Empty plots run an idle "demo" animation so the map feels alive with one player.
 - **Research Lab (MVP):** shows locked recipes and hints, and where the next material unlocks. **Upgrade & Customize area (MVP):** same upgrades as the in-factory terminal plus future cosmetics.
 
-## 11. Factory interior (64 × 52 studs, fixed machine positions)
+## 11. Factory interior (initial plot floor 90 × 90 studs; fixed machine positions)
+
+All interactions are step-on pads (collect, recipes, shipping, Mk2 purchase); no E prompts. Layout (back row = three 12×12 collector pads, middle = assembler/recipe terminal/belt, front = scanner and ship pad) is defined in `FactoryLayout`. The ASCII sketch below is the original 64×52 concept and is outdated.
 
 ```
  ┌──────────────────────── 64 ────────────────────────┐

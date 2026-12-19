@@ -6,7 +6,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EconomyConfig = require(Shared:WaitForChild("EconomyConfig"))
 local CreatureDefinitions = require(Shared:WaitForChild("CreatureDefinitions"))
 local Types = require(Shared:WaitForChild("Types"))
-local RateLimiter = require(script.Parent.RateLimiter)
 local StateService = require(script.Parent.StateService)
 local NotifyService = require(script.Parent.NotifyService)
 local EconomyService = require(script.Parent.EconomyService)
@@ -16,6 +15,9 @@ local ConveyorService = require(script.Parent.ConveyorService)
 local TutorialService = require(script.Parent.TutorialService)
 
 type Slot = { order: Types.OrderView?, refillAt: number }
+
+local shipPad: BasePart? = nil
+local lastToast: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 local slots: { [Player]: { Slot } } = {}
 local nextId: { [Player]: number } = {}
@@ -73,13 +75,7 @@ function M.Init()
 end
 
 function M.Start()
-	local plot = PlotService.GetPlot()
-	local prompt = plot:FindFirstChild("ShipPrompt", true) :: ProximityPrompt?
-	if prompt then
-		prompt.Triggered:Connect(function(player: Player)
-			M.Ship(player)
-		end)
-	end
+	shipPad = PlotService.GetPlot():FindFirstChild("ShipPad", true) :: BasePart?
 end
 
 function M.PlayerReady(player: Player)
@@ -104,8 +100,19 @@ function M.Leave(player: Player)
 	nextId[player] = nil
 end
 
--- Central tick: refill completed slots after the delay.
+-- Central tick: ship while the owner stands on the pad, and refill completed slots after the delay.
 function M.Tick(now: number)
+	local owner = PlotService.GetOwner()
+	local pad = shipPad
+	local char = owner and owner.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if owner and pad and root and root:IsA("BasePart") then
+		local rel = pad.CFrame:PointToObjectSpace(root.Position)
+		local half = pad.Size / 2
+		if math.abs(rel.X) <= half.X and math.abs(rel.Z) <= half.Z and math.abs(rel.Y) <= 8 then
+			M.Ship(owner)
+		end
+	end
 	for player, list in slots do
 		for _, s in list do
 			if s.order == nil and now >= s.refillAt then
@@ -131,23 +138,21 @@ local function findOrder(player: Player, species: string): (Slot?, Types.OrderIt
 	return nil, nil
 end
 
+-- Server-driven (the owner stands on the ship pad); no client request, so nothing to spoof.
 function M.Ship(player: Player)
-	local rl = EconomyConfig.RateLimits.Prompt
-	if not RateLimiter.allow(player, "Prompt", rl.rate, rl.burst) then
-		return
-	end
 	if not PlotService.IsOwner(player) then
-		NotifyService.Send(player, "info", "Only the factory owner can ship from here.")
 		return
 	end
 	local rec = ConveyorService.PeekDock(player)
 	if not rec then
-		NotifyService.Send(player, "info", "Nothing to ship yet.")
 		return
 	end
 	local slot, item = findOrder(player, rec.species)
 	if not slot and not InventoryService.CanStoreCreature(player) then
-		NotifyService.Send(player, "error", "Creature storage is full.")
+		if os.clock() - (lastToast[player] or 0) > 4 then
+			lastToast[player] = os.clock()
+			NotifyService.Send(player, "error", "Creature storage is full.")
+		end
 		return
 	end
 	if not ConveyorService.Consume(rec.id) then

@@ -1,35 +1,35 @@
 --!strict
--- Fixed machine positions (plot-local == world, single plot in M1). GAME_DESIGN §11. Floor 72 x 72.
+-- Fixed machine positions (plot-local == world, single plot in M1). GAME_DESIGN §11. Floor 90 x 90.
 -- Floor top is y = 0; plot center at the origin. Back wall (dispensers) at -Z, front door at +Z.
 local EconomyConfig = require(script.Parent.EconomyConfig)
 
 local M = {}
 
-M.FloorSize = Vector3.new(72, 1, 72) -- initial size; expansion upgrades proposed (DECISIONS D-08)
+M.FloorSize = Vector3.new(90, 1, 90) -- initial size; expansion upgrades proposed (DECISIONS D-08)
 M.PlotOrigin = Vector3.new(0, 0, 0)
 
 M.DispenserBins = {
-	{ material = "snack", pos = Vector3.new(-16, 0, -31.5) },
-	{ material = "scrap", pos = Vector3.new(0, 0, -31.5) },
-	{ material = "slime", pos = Vector3.new(16, 0, -31.5) },
+	{ material = "snack", pos = Vector3.new(-20, 0, -39) },
+	{ material = "scrap", pos = Vector3.new(0, 0, -39) },
+	{ material = "slime", pos = Vector3.new(20, 0, -39) },
 }
 M.DispenserBaseSize = Vector3.new(12, 10, 9) -- big stations (was 6x6x6)
-M.CollectPadSize = Vector3.new(12, 0.4, 12) -- square pads -- step-on collect pad in front of each station
+M.CollectPadSize = Vector3.new(12, 0.4, 12) -- square step-on collect pad in front of each station
 M.CollectPadOffsetZ = 11 -- pad centre distance in front of the bin (toward the factory)
-M.RecipeTerminalPos = Vector3.new(-24, 0, 2)
-M.AssemblerPos = Vector3.new(-10, 0, 2)
-M.ScannerPos = Vector3.new(30, 0, 14)
-M.ShippingPos = Vector3.new(10, 0, 26)
-M.SpawnPos = Vector3.new(-18, 0.5, 24)
+M.RecipeTerminalPos = Vector3.new(-34, 0, -6) -- step-on pad sits 6.5 studs south of it
+M.AssemblerPos = Vector3.new(-14, 0, -6)
+M.ScannerPos = Vector3.new(36, 0, 10)
+M.ShippingPos = Vector3.new(20, 0, 26) -- terminal faces south; step-on ship pad 8 studs south of it
+M.SpawnPos = Vector3.new(-30, 0.5, 26)
 
 -- Conveyor waypoints (belt surface height 1.2). Segment 1 = points 1..3 (ends at scanner),
 -- segment 2 = points 3..5 (ends at shipping dock).
 M.ConveyorWaypoints = {
-	Vector3.new(-4.5, 1.2, 2),
-	Vector3.new(30, 1.2, 2),
-	Vector3.new(30, 1.2, 14),
-	Vector3.new(30, 1.2, 26),
-	Vector3.new(14, 1.2, 26),
+	Vector3.new(-8.5, 1.2, -6),
+	Vector3.new(36, 1.2, -6),
+	Vector3.new(36, 1.2, 10),
+	Vector3.new(36, 1.2, 26),
+	Vector3.new(28, 1.2, 26),
 }
 M.SegmentRanges = { { 1, 3 }, { 3, 5 } }
 

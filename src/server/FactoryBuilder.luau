@@ -55,7 +55,7 @@ local function buildDispenser(plot: Model)
 		local def = MaterialDefinitions.Defs[bin.material :: Types.MaterialId]
 		local bs = FactoryLayout.DispenserBaseSize
 		mk(m, "Base_" .. bin.material, bs, CFrame.new(bin.pos + Vector3.new(0, bs.Y / 2, 0)), GRAY)
-		mk(m, "Bin_" .. bin.material, Vector3.new(7, 5, 5), CFrame.new(bin.pos + Vector3.new(0, bs.Y + 2.5, 0)), def.color, Enum.Material.SmoothPlastic)
+		mk(m, "Bin_" .. bin.material, Vector3.new(9, 6, 6), CFrame.new(bin.pos + Vector3.new(0, bs.Y + 3, 0)), def.color, Enum.Material.SmoothPlastic)
 		-- Step-on pad: glows in the material colour; the server collects while the owner stands on it.
 		local pad = mk(m, "CollectPad", FactoryLayout.CollectPadSize, CFrame.new(bin.pos + Vector3.new(0, 0.2, FactoryLayout.CollectPadOffsetZ)), def.color, Enum.Material.Neon)
 		pad.CanCollide = false
@@ -74,7 +74,7 @@ local function buildDispenser(plot: Model)
 		lbl.TextScaled = true
 		lbl.Parent = sg
 	end
-	lamp(m, FactoryLayout.DispenserBins[2].pos + Vector3.new(0, 13, 0))
+	lamp(m, FactoryLayout.DispenserBins[2].pos + Vector3.new(0, 15, 0))
 	m.Parent = plot
 end
 

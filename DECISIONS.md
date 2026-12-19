@@ -13,6 +13,7 @@ Every CEO decision is recorded here with a date. Approved items change only with
 | D-05 | Roblox Studio MCP setup on your PC | You enable it once (guide in PR); PM verifies tools in the first M1 session | **Approved 2026-12-18** (as recommended) |
 | D-06 | Confirm the Roblox account connected to ForgeGUI publishing is yours | Confirm | **Approved 2026-12-18** (as recommended) |
 | D-07 | Project Manager model | You asked for Sonnet; this planning session ran on Opus. Switch the PM session to Sonnet from M1 on. | **Approved 2026-12-18** (as recommended) |
+| D-08 | **Expandable factory (proposed 2026-12-19, CEO asked).** Start with the current floor (72×60); buy "Factory Expansion" levels that unlock new floor sections, extra machine slots (more assemblers, dispensers, display pedestals), and later cosmetic upgrades. Placed in M3/M4; M1 is fixed-size. | Approve in principle; details in M3 planning | **Open** |
 
 ## Spec review: contradictions and gaps (resolved by proposal, needing D-01 approval)
 

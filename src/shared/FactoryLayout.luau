@@ -1,21 +1,21 @@
 --!strict
--- Fixed machine positions (plot-local == world, single plot in M1). GAME_DESIGN §11. Floor 64 x 52.
+-- Fixed machine positions (plot-local == world, single plot in M1). GAME_DESIGN §11. Floor 72 x 60.
 -- Floor top is y = 0; plot center at the origin. Back wall (dispensers) at -Z, front door at +Z.
 local EconomyConfig = require(script.Parent.EconomyConfig)
 
 local M = {}
 
-M.FloorSize = Vector3.new(64, 1, 52)
+M.FloorSize = Vector3.new(72, 1, 60) -- initial size; expansion upgrades proposed (DECISIONS D-08)
 M.PlotOrigin = Vector3.new(0, 0, 0)
 
 M.DispenserBins = {
-	{ material = "snack", pos = Vector3.new(-13, 0, -22) },
-	{ material = "scrap", pos = Vector3.new(0, 0, -22) },
-	{ material = "slime", pos = Vector3.new(13, 0, -22) },
+	{ material = "snack", pos = Vector3.new(-16, 0, -25.5) },
+	{ material = "scrap", pos = Vector3.new(0, 0, -25.5) },
+	{ material = "slime", pos = Vector3.new(16, 0, -25.5) },
 }
-M.DispenserBaseSize = Vector3.new(9, 8, 7) -- bigger stations (was 6x6x6)
-M.CollectPadSize = Vector3.new(9, 0.4, 7) -- step-on collect pad in front of each station
-M.CollectPadOffsetZ = 7.5 -- pad centre distance in front of the bin (toward the factory)
+M.DispenserBaseSize = Vector3.new(12, 10, 9) -- big stations (was 6x6x6)
+M.CollectPadSize = Vector3.new(12, 0.4, 8) -- step-on collect pad in front of each station
+M.CollectPadOffsetZ = 9.5 -- pad centre distance in front of the bin (toward the factory)
 M.RecipeTerminalPos = Vector3.new(-24, 0, -6)
 M.AssemblerPos = Vector3.new(-10, 0, -6)
 M.ScannerPos = Vector3.new(22, 0, 8)

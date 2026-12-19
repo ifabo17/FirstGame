@@ -21,6 +21,7 @@ M.DispenserCapacity = 10 -- base; + RebirthCapBonus per rebirth
 M.DispenserPrefill = 2 -- "pre-filled" so the first collect is satisfying (GAME_DESIGN §9)
 
 M.AssemblySeconds = 5
+M.MaxBatch = 20 -- most creatures one Build press can queue
 
 -- Upgrade scaling (upgrades are bought later; used now for the 'potential' rate shown above the machines).
 M.DispenserSpeedFactor = 0.85 -- interval multiplier per Dispenser Speed level

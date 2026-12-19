@@ -33,6 +33,7 @@ type Assembler = {
 	a: string,
 	b: string,
 	cost: number,
+	remaining: number, -- queued builds after the one in progress
 	completedUntil: number,
 }
 type PlayerProd = {
@@ -65,7 +66,7 @@ local function newState(player: Player): PlayerProd
 	local now = workspace:GetServerTimeNow()
 	local st: PlayerProd = {
 		stock = {}, nextAt = {},
-		asm = { state = "idle", endsAt = 0, species = "", a = "", b = "", cost = 1, completedUntil = 0 },
+		asm = { state = "idle", endsAt = 0, species = "", a = "", b = "", cost = 1, remaining = 0, completedUntil = 0 },
 	}
 	for _, id in EconomyService.UnlockedMaterials(player) do
 		st.stock[id] = EconomyConfig.DispenserPrefill
@@ -122,6 +123,11 @@ local function finishAssembly(player: Player, st: PlayerProd, now: number)
 		d.discovered[species] = { bestQuality = "Standard", firstAt = os.time() }
 		PlayerDataService.MarkDirty(player)
 		NotifyService.Send(player, "success", "New recipe discovered: " .. def.displayName .. "!")
+	end
+	if a.remaining > 0 then -- batch: start the next one right away (materials were paid up front)
+		a.remaining -= 1
+		a.state = "processing"
+		a.endsAt = now + EconomyConfig.AssemblySeconds
 	end
 	TutorialService.Event(player, "spawned")
 	StateService.MarkDirty(player)
@@ -217,13 +223,20 @@ collect = function(player: Player, material: string)
 	StateService.MarkDirty(player)
 end
 
-local function startAssembly(player: Player, a: any, b: any)
+local function startAssembly(player: Player, a: any, b: any, countArg: any)
 	local rl = EconomyConfig.RateLimits.StartAssembly
 	if not RateLimiter.allow(player, "StartAssembly", rl.rate, rl.burst) then
 		return
 	end
 	if type(a) ~= "string" or type(b) ~= "string" or #a > ID_MAX_LEN or #b > ID_MAX_LEN then
 		return
+	end
+	local count = 1
+	if countArg ~= nil then
+		if type(countArg) ~= "number" or countArg ~= countArg or countArg == math.huge or countArg == -math.huge then
+			return
+		end
+		count = math.clamp(math.floor(countArg), 1, EconomyConfig.MaxBatch)
 	end
 	if not PlotService.IsOwner(player) then
 		return toastNotOwner(player)
@@ -243,21 +256,22 @@ local function startAssembly(player: Player, a: any, b: any)
 		or not EconomyService.IsCreatureUnlocked(player, recipe.creatureId) then
 		return NotifyService.Send(player, "error", "That recipe is not unlocked yet.")
 	end
-	if not (InventoryService.Has(player, a, recipe.cost) and InventoryService.Has(player, b, recipe.cost)) then
+	if not (InventoryService.Has(player, a, recipe.cost * count) and InventoryService.Has(player, b, recipe.cost * count)) then
 		return NotifyService.Send(player, "error", "Not enough materials.")
 	end
 	if ConveyorService.InFlightCount(player) >= EconomyConfig.MaxCreaturesInFlight then
 		return NotifyService.Send(player, "info", "The conveyor is full. Ship something first.")
 	end
 	-- All checks passed: spend, then start (validated above, so removal cannot fail).
-	InventoryService.RemoveMaterial(player, a, recipe.cost)
-	InventoryService.RemoveMaterial(player, b, recipe.cost)
+	InventoryService.RemoveMaterial(player, a, recipe.cost * count) -- the whole batch is paid up front
+	InventoryService.RemoveMaterial(player, b, recipe.cost * count)
 	local asm = st.asm
 	asm.state = "processing"
 	asm.endsAt = workspace:GetServerTimeNow() + EconomyConfig.AssemblySeconds
 	asm.species = recipe.creatureId
 	asm.a, asm.b = a, b
 	asm.cost = recipe.cost
+	asm.remaining = count - 1
 	TutorialService.Event(player, "assembly")
 	StateService.MarkDirty(player)
 end
@@ -267,6 +281,7 @@ function M.Init()
 		local st = state[player]
 		snap.dispenser = if st then table.clone(st.stock) else {}
 		snap.assembler = if st then st.asm.state else "idle"
+		snap.queue = if st then st.asm.remaining else 0
 	end)
 	PlotService.OnAssigned(function(player)
 		state[player] = newState(player)
@@ -275,8 +290,9 @@ function M.Init()
 		local st = state[player]
 		if st and st.asm.state ~= "idle" and st.asm.a ~= "" then
 			-- Unfinished assembly: refund materials (ARCHITECTURE §5).
-			InventoryService.AddMaterial(player, st.asm.a, st.asm.cost)
-			InventoryService.AddMaterial(player, st.asm.b, st.asm.cost)
+			local units = 1 + st.asm.remaining -- in-progress + queued builds
+			InventoryService.AddMaterial(player, st.asm.a, st.asm.cost * units)
+			InventoryService.AddMaterial(player, st.asm.b, st.asm.cost * units)
 		end
 		ConveyorService.FlushPlayer(player)
 		state[player] = nil
@@ -295,7 +311,9 @@ function M.Start()
 			end
 		end
 	end
-	Remotes.get("StartAssembly").OnServerEvent:Connect(startAssembly)
+	Remotes.get("StartAssembly").OnServerEvent:Connect(function(player: Player, a: any, b: any, count: any)
+		startAssembly(player, a, b, count)
+	end)
 	-- The single central tick.
 	RunService.Heartbeat:Connect(function(dt: number)
 		acc += dt

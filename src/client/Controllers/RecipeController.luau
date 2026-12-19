@@ -13,6 +13,7 @@ local MaterialDefinitions = require(Shared:WaitForChild("MaterialDefinitions"))
 local CreatureDefinitions = require(Shared:WaitForChild("CreatureDefinitions"))
 local RecipeDefinitions = require(Shared:WaitForChild("RecipeDefinitions"))
 local CreatureModelFactory = require(Shared:WaitForChild("CreatureModelFactory"))
+local EconomyConfig = require(Shared:WaitForChild("EconomyConfig"))
 
 local NAVY = Color3.fromHex("#18253D")
 local NAVY_LIGHT = Color3.fromHex("#243656")
@@ -73,7 +74,8 @@ function M.Init(gui: ScreenGui)
 	grad.Color = ColorSequence.new(NAVY_LIGHT, NAVY)
 	grad.Rotation = 90
 	grad.Parent = panel
-	Ui.addScale(panel)
+	local fit = Instance.new("UIScale") -- shrinks the panel on small (phone) screens so it always fits
+	fit.Parent = panel
 	local layout = Instance.new("UIListLayout")
 	layout.Padding = UDim.new(0, 10)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -156,15 +158,42 @@ function M.Init(gui: ScreenGui)
 	center(status)
 
 	-- Recipe book
+	-- Quantity: build several in a row ([-] N [+] [MAX]); the whole batch is paid up front.
+	local qtyRow = Instance.new("Frame")
+	qtyRow.Name = "Quantity"
+	qtyRow.BackgroundTransparency = 1
+	qtyRow.Size = UDim2.new(1, 0, 0, 52)
+	qtyRow.LayoutOrder = 6
+	qtyRow.Parent = panel
+	local ql = Instance.new("UIListLayout")
+	ql.FillDirection = Enum.FillDirection.Horizontal
+	ql.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	ql.VerticalAlignment = Enum.VerticalAlignment.Center
+	ql.Padding = UDim.new(0, 8)
+	ql.Parent = qtyRow
+	local minus = Ui.button(qtyRow, "Minus", "-", UDim2.fromOffset(52, 52), UDim2.new(), Vector2.zero, Color3.fromRGB(80, 90, 110))
+	minus.LayoutOrder = 1
+	minus.TextSize = 30
+	local qtyLabel = Ui.label(qtyRow, "Count", "x1", UDim2.fromOffset(90, 52), UDim2.new(), 28)
+	qtyLabel.LayoutOrder = 2
+	center(qtyLabel)
+	qtyLabel.TextColor3 = YELLOW
+	local plusBtn = Ui.button(qtyRow, "Plus", "+", UDim2.fromOffset(52, 52), UDim2.new(), Vector2.zero, Color3.fromRGB(80, 90, 110))
+	plusBtn.LayoutOrder = 3
+	plusBtn.TextSize = 30
+	local maxBtn = Ui.button(qtyRow, "Max", "MAX", UDim2.fromOffset(78, 52), UDim2.new(), Vector2.zero, Color3.fromRGB(80, 90, 110))
+	maxBtn.LayoutOrder = 4
+	maxBtn.TextSize = 20
+
 	local bookTitle = Ui.label(panel, "BookTitle", "RECIPE BOOK", UDim2.new(1, 0, 0, 18), UDim2.new(), 14)
-	bookTitle.LayoutOrder = 6
+	bookTitle.LayoutOrder = 7
 	bookTitle.TextColor3 = MUTED
 	local book = Instance.new("Frame")
 	book.Name = "Book"
 	book.BackgroundTransparency = 1
 	book.Size = UDim2.new(1, 0, 0, 0)
 	book.AutomaticSize = Enum.AutomaticSize.Y
-	book.LayoutOrder = 7
+	book.LayoutOrder = 8
 	book.Parent = panel
 	local bl = Instance.new("UIListLayout")
 	bl.Padding = UDim.new(0, 4)
@@ -173,12 +202,13 @@ function M.Init(gui: ScreenGui)
 
 	-- Buttons
 	local build = Ui.button(panel, "Build", "BUILD", UDim2.new(1, 0, 0, Ui.MIN_BUTTON), UDim2.new(), Vector2.zero, GREEN)
-	build.LayoutOrder = 8
+	build.LayoutOrder = 9
 	build.TextSize = 24
 	local close = Ui.button(panel, "Close", "Close", UDim2.new(1, 0, 0, 40), UDim2.new(), Vector2.zero, Color3.fromRGB(80, 90, 110))
-	close.LayoutOrder = 9
+	close.LayoutOrder = 10
 
 	local selected: { string } = {}
+	local qty = 1
 	local tileButtons: { [string]: TextButton } = {}
 	local shownResult = ""
 
@@ -281,6 +311,19 @@ function M.Init(gui: ScreenGui)
 			status.Text = if #selected == 2 then "Unknown result. Build it to find out!" else "Select two materials"
 			status.TextColor3 = MUTED
 		end
+		-- Quantity limits: by what you can afford (when the pair is a real recipe), else 1.
+		local mats: { [string]: number } = s.materials or {}
+		local maxN = 1
+		if recipe and #selected == 2 then
+			local have = math.min(mats[selected[1]] or 0, mats[selected[2]] or 0)
+			maxN = math.clamp(math.floor(have / recipe.cost), 1, EconomyConfig.MaxBatch)
+		end
+		qty = math.clamp(qty, 1, maxN)
+		qtyLabel.Text = "x" .. qty
+		minus.BackgroundTransparency = if qty > 1 then 0 else 0.6
+		plusBtn.BackgroundTransparency = if qty < maxN then 0 else 0.6
+		maxBtn.BackgroundTransparency = if qty < maxN then 0 else 0.6
+		build.Text = if qty > 1 then ("BUILD x%d"):format(qty) else "BUILD"
 		build.Active = #selected == 2
 		build.BackgroundTransparency = if #selected == 2 then 0 else 0.6
 		refreshBook(discovered, s.unlockedCreatures or {})
@@ -308,6 +351,7 @@ function M.Init(gui: ScreenGui)
 					end
 					table.insert(selected, id)
 				end
+				qty = 1
 				refresh()
 			end)
 		end
@@ -319,6 +363,7 @@ function M.Init(gui: ScreenGui)
 			return
 		end
 		selected = {}
+		qty = 1
 		if s.tutorialStep == 2 then
 			selected = { "snack", "scrap" } -- Toastopod pre-selected for the tutorial
 		end
@@ -339,12 +384,39 @@ function M.Init(gui: ScreenGui)
 		end
 	end)
 
+	local function applyFit()
+		local cam = workspace.CurrentCamera
+		local vp = if cam then cam.ViewportSize else Vector2.new(1280, 720)
+		local content = layout.AbsoluteContentSize.Y + 28
+		local s = math.min(vp.Y * 0.92 / math.max(content, 1), vp.X * 0.96 / 500, 1.25)
+		fit.Scale = math.max(s, 0.4)
+	end
+	layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(applyFit)
+	do
+		local cam = workspace.CurrentCamera
+		if cam then
+			cam:GetPropertyChangedSignal("ViewportSize"):Connect(applyFit)
+		end
+	end
+	minus.Activated:Connect(function()
+		qty = math.max(1, qty - 1)
+		refresh()
+	end)
+	plusBtn.Activated:Connect(function()
+		qty += 1 -- clamped to what you can afford in refresh()
+		refresh()
+	end)
+	maxBtn.Activated:Connect(function()
+		qty = EconomyConfig.MaxBatch
+		refresh()
+	end)
+
 	-- Discovery reveal: when a creature is built for the first time, show it big for a few seconds.
 	local reveal = Ui.frame(gui, "DiscoveryReveal", UDim2.fromOffset(280, 250), UDim2.fromScale(0.5, 0.4), Vector2.new(0.5, 0.5), NAVY, 0)
 	reveal.Visible = false
 	reveal.ZIndex = 20
 	addStroke(reveal, YELLOW, 3)
-	local revealTitle = Ui.label(reveal, "Title", "NEW CREATURE DISCOVERED!", UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 8), 20)
+	local revealTitle = Ui.label(reveal, "Title", "NEW RECIPE DISCOVERED!", UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 8), 20)
 	revealTitle.TextColor3 = YELLOW
 	center(revealTitle)
 	local revealHolder = Instance.new("Frame")
@@ -366,7 +438,10 @@ function M.Init(gui: ScreenGui)
 		end
 		local def = CreatureDefinitions.get(speciesId)
 		revealName.Text = def and def.displayName or speciesId
-		addCreaturePreview(revealHolder, speciesId)
+		local okPreview, err = pcall(addCreaturePreview, revealHolder, speciesId)
+		if not okPreview then
+			warn("[BF] reveal preview failed:", err)
+		end
 		revealScale.Scale = 0.5
 		reveal.Visible = true
 		TweenService:Create(revealScale, TweenInfo.new(0.4, Enum.EasingStyle.Back), { Scale = 1 }):Play()
@@ -390,7 +465,7 @@ function M.Init(gui: ScreenGui)
 
 	build.Activated:Connect(function()
 		if #selected == 2 then
-			Remotes.get("StartAssembly"):FireServer(selected[1], selected[2])
+			Remotes.get("StartAssembly"):FireServer(selected[1], selected[2], qty)
 			panel.Visible = false
 		end
 	end)

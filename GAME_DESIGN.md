@@ -176,7 +176,7 @@ Flow runs clockwise so the player always walks forward. Exact positions tuned in
 
 Functional Roblox UI built in Luau; ForgeGUI art for frames, icons, and buttons only.
 
-- **HUD:** coins, level + XP bar, current objective, buttons for Inventory, Recipe Book, Upgrades, Settings. Corners only; center stays clear.
+- **HUD (CEO 2026-12-19, phone-first):** top-center: coins + level/XP pills with the tutorial tip below; middle-right: orders; bottom-center: inventory. Nothing in the top-left (Roblox's own menu/chat live there; also keeps the thumbstick area clear). Recipe terminal has a quantity selector ([-] N [+] MAX) to queue batches; the batch is paid up front and built back to back.
 - **Inventory:** tabs Materials / Creatures, icon + quantity.
 - **Recipe Book:** discovered recipes (ingredients, preview, time), `???` slots.
 - **Order Board:** creature, quantity, reward, progress.

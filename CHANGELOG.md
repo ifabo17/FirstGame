@@ -2,6 +2,10 @@
 
 ## 0.1.1-dev – 2026-12-19
 
+- Recipe terminal: quantity selector ([-] N [+] MAX, up to 20) queues a batch; materials are paid up front, builds run back to back, queue shown in the inventory bar.
+- HUD re-laid out for phones: coins + level top-center, orders middle-right, inventory bottom-center. Recipe panel auto-shrinks to fit small screens.
+- Discovery popup made more robust (preview failure no longer hides it).
+
 - Shipping is a step-on pad too (ships the creature at the dock while you stand on it). Floor enlarged to 90x90 and everything re-laid out so all pads have room.
 
 - Quality scan is automatic (no tapping): weighted roll after a 1.2 s scan; result toast only. QcTap remote removed.

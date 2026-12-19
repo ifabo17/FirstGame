@@ -51,6 +51,7 @@ end
 
 local Remotes: any, Ui: any, ClientState: any, Controllers: any
 local gui = Instance.new("ScreenGui")
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Name = "MainHUD"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true

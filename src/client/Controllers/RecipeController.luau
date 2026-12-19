@@ -457,6 +457,9 @@ function M.Init(gui: ScreenGui)
 	revealHolder.Parent = reveal
 	local revealName = Ui.label(reveal, "Name", "", UDim2.new(1, 0, 0, 36), UDim2.new(0, 0, 1, -42), 26)
 	center(revealName)
+	revealTitle.ZIndex = 22
+	revealHolder.ZIndex = 21
+	revealName.ZIndex = 22
 	local revealScale = Instance.new("UIScale")
 	revealScale.Parent = reveal
 	local revealToken = 0
@@ -472,6 +475,11 @@ function M.Init(gui: ScreenGui)
 		local okPreview, err = pcall(addCreaturePreview, revealHolder, speciesId)
 		if not okPreview then
 			warn("[BF] reveal preview failed:", err)
+		end
+		for _, d in revealHolder:GetDescendants() do
+			if d:IsA("GuiObject") then
+				d.ZIndex = 22
+			end
 		end
 		revealScale.Scale = 0.5
 		reveal.Visible = true
